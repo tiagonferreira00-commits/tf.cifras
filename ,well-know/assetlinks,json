@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.tiagonferreira00_commits.twa",
+        "sha256_cert_fingerprints": ["3D:8E:EE:69:28:B7:3F:59:E4:82:99:9E:5A:B5:FD:CA:BD:8B:87:95:BA:AC:4B:A8:49:52:F0:B9:C3:A3:53:42"]
+      }
+    }]
