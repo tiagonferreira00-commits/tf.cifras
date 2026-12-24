@@ -1,7 +1,7 @@
 {
   "name": "TF Cifras - Biblioteca de Cifras",
   "short_name": "TF Cifras",
-  "description": "Biblioteca de cifras para missa e celebrações com organização em pastas, cores e fontes.",
+  "description": "Biblioteca de Cifras e Letras.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
