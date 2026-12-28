@@ -1069,7 +1069,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 
     function ehFallbackExotico(limpo) {
       var semParens = limpo.replace(/[()]/g, '');
-      return /^(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?(?:maj|min|m|dim|aug|sus|add|alt|ø|Ø|°|º|\+|Δ)?[0-9#b♯♭,+/-]*(?:\/(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?|[0-9]{1,2})?$/i.test(semParens);
+   return /^(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?(?:maj|min|m|dim|aug|sus|add|alt|ø|Ø|°|º|\+|Δ)?[0-9#b♯♭,+\/-]*(?:\/(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?|[0-9]{1,2})?$/i.test(semParens);
     }
 
     function ehCifraInequivoca(limpo) {
