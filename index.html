@@ -648,7 +648,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 </div>
 
 <script>
-  var STORAGE_KEY = 'biblioteca_cifras_missa_v11';
+  var STORAGE_KEY = 'biblioteca_cifras_missa_v12';
 
   var CORES_LETRA = [
     { id: 'branco', nome: 'Branco', hex: '#ffffff' },
@@ -1037,44 +1037,44 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   }
 
   function formatarCifra(txt) {
-    // Suporta cifras simples e complexas sem exigir []:
-    // Ex.: C, Am, G/B, F#m7(b5), Dbmaj9(#11), C13(b9,#5), Bm7(b5)/F, G7(4/9),
-    //      A7alt, Cadd9, Dm(maj7), E7#9b13, F#°7, Bbø7, G#m7/5-, C7(b5,#9)(b13), etc.
-    var notaBase = '(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá)';
+    // Parser completo para cifras simples, alteradas, estendidas, cifragens brasileiras/europeias,
+    // baixos invertidos, parênteses múltiplos, encadeados ou abertos/incompletos.
+    var notaBase = '(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá|H)';
     var acidente = '(?:#|b|♯|♭|##|bb|x|𝄪|𝄫)?';
-    var qualidade = '(?:maj|M|min|m|dim|aug|sus(?:2|4)?|add|no|alt|º|°|\\+|Δ|ø|Ø)?';
+    var qualidade = '(?:maj|M|min|m|dim|aug|sus(?:2|4)?|add|no|alt|º|°|\\+|Δ|ø|Ø|ø7|Ø7|m7b5|7M|M7|dim7)?';
     var extensao = '(?:13|11|9|7|6|5|4|2)?';
-    var modificador = '(?:' +
+    var grupoAlteracao = '(?:' +
       '\\([^\\n)]*\\)' +
-      '|(?:maj|M|min|m|dim|aug|sus|add|no|alt|º|°|\\+|Δ|ø|Ø)' +
-      '|(?:b5|#5|b9|#9|#11|b13|5-|5\\+|9\\+|9-|7M|M7|m7|6\\/9|7\\/9|7\\/11|7\\(4\\/9\\)|alt)' +
+      '|\\([^\\n)]*$' +
+      '|(?:maj|M|min|m|dim|aug|sus(?:2|4)?|add(?:9|11|13)?|no|alt|º|°|\\+|Δ|ø|Ø|7M|M7|m7|6\\/9|7\\/9|7\\/11|7\\(4\\/9\\))' +
+      '|(?:b5|#5|b9|#9|#11|b13|5-|5\\+|9\\+|9-|7-|7\\+|11\\+|13-|13\\+|#4|b6|#6)' +
     ')';
-    var baixo = '(?:\\/' + notaBase + acidente + '(?:\\([^\\n)]*\\))?|\\/\\d{1,2})?';
+    var baixo = '(?:\\/' + notaBase + acidente + '(?:\\([^\\n)]*\\)|\\([^\\n)]*$)?|\\/\\d{1,2})?';
 
     var cifraCompletaRe = new RegExp(
       '^(?:' +
         notaBase + acidente +
         '(?:' + qualidade + ')?' +
         '(?:' + extensao + ')?' +
-        '(?:' + modificador + ')*' +
+        '(?:' + grupoAlteracao + ')*' +
         baixo +
       '|' +
-        '(?:7M|M7|m7b5|m7\\(b5\\)|ø7|Ø7|dim7|sus2|sus4|add9|add11|add13|6\\/9|b5|#5|b9|#9|#11|b13|alt)' +
+        '(?:7M|M7|m7b5|m7\\(b5\\)|m7\\(b5|ø7|Ø7|dim7|sus2|sus4|add9|add11|add13|6\\/9|7\\/9|7\\/11|b5|#5|b9|#9|#11|b13|5-|5\\+|9\\+|9-|alt)' +
       ')$'
     );
 
     var cifraCaseInsensitiveRe = new RegExp(
       '^(?:' +
         notaBase + acidente +
-        '(?:maj|min|sus(?:2|4)?|add|alt|dim|aug)' +
+        '(?:maj|min|sus(?:2|4)?|add(?:9|11|13)?|alt|dim|aug)' +
         '(?:' + extensao + ')?' +
-        '(?:' + modificador + ')*' +
+        '(?:' + grupoAlteracao + ')*' +
         baixo +
       ')$',
       'i'
     );
 
-    var acordesSimplesLetras = /^(?:A|B|C|D|E|F|G|Am|Bm|Cm|Dm|Em|Fm|Gm)$/i;
+    var acordesSimplesLetras = /^(?:A|B|C|D|E|F|G|H|Am|Bm|Cm|Dm|Em|Fm|Gm|Hm)$/i;
     var palavrasComunsPt = /^(?:A|E|O|AS|OS|UM|UMA|NO|NA|DO|DA|DE|EM|POR|COM|SEM|QUE|SE|SO|SÓ|AI|AÍ|LA|LÁ|SI|MI|FA|FÁ|SOL|DÓ|RE|RÉ|OH|AH|UH)$/i;
     var marcadoresSecao = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|pré-?refrão|bis|x\d+):?$/i;
 
@@ -1083,27 +1083,25 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     }
 
     function ehComplexaOuAlterada(limpo) {
-      return /[#b♯♭𝄪𝄫0-9/°º+øØΔ]|maj|min|dim|aug|sus|add|alt/i.test(limpo);
+      return /[#b♯♭𝄪𝄫0-9/()°º+øØΔ]|maj|min|dim|aug|sus|add|alt/i.test(limpo);
     }
 
     function ehCifraValida(token, contextoLinhaCifra) {
       var limpo = limparBordas(token);
-      if (!limpo || limpo.length > 26) return false;
+      if (!limpo || limpo.length > 32) return false;
       if (marcadoresSecao.test(limpo)) return false;
 
-      // Evita confundir palavras comuns em português com acordes simples
       if (palavrasComunsPt.test(limpo) && !/[#b♯♭0-9/()°º+øØΔ]/.test(limpo) && !contextoLinhaCifra) {
         return false;
       }
 
-      // Cifras complexas ou com extensões/alterações são reconhecidas mesmo em linhas mistas
       if (ehComplexaOuAlterada(limpo)) {
         if (cifraCompletaRe.test(limpo) || cifraCaseInsensitiveRe.test(limpo)) {
           return true;
         }
-        // Fallback para variações incomuns como C7(b5,#9)(b13) ou F#m7(b5)/E
+        // Aceita variações com parênteses abertos/incompletos, vírgulas, espaços internos em grupos ou baixos compostos
         var semParenteses = limpo.replace(/[()]/g, '');
-        if (/^[A-G][#b♯♭]?(?:m|maj|min|dim|aug|sus|add)?[0-9#b♯♭/+-]+$/i.test(semParenteses)) {
+        if (/^(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá)[#b♯♭]?(?:maj|min|m|dim|aug|sus|add|alt)?[0-9#b♯♭,+/+-]*(?:\/(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá)[#b♯♭]?|[0-9]{1,2})?$/i.test(semParenteses)) {
           return true;
         }
       }
@@ -1123,7 +1121,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       if (bloco.indexOf('<span class="cifra">') === 0) return bloco;
 
       return bloco.split('\n').map(function (linha) {
-        // Divide preservando espaços, barras de compasso e traços, sem quebrar cifras com / ou ()
+        // Preserva grupos entre parênteses que contenham cifras/alterações (incluindo parênteses sem fechamento)
         var partes = linha.split(/(\s+|\|+|-+|–+|—+|x\d+)/);
         var tokensSignificativos = partes.filter(function (p) {
           var limpo = limparBordas(p);
@@ -1152,7 +1150,6 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
           (temMarcador && qtdCifras >= 1 && proporcao >= 0.3) ||
           (temComplexa && qtdCifras >= 1 && tokensSignificativos.length <= 4);
 
-        var offsetBusca = 0;
         return partes.map(function (parte) {
           if (!parte) return '';
           if (!parte.trim()) return esc(parte);
@@ -1475,4 +1472,3 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 </script>
 </body>
 </html>
-Exibindo index-v3.html.
