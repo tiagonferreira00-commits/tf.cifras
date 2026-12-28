@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tf-cifras-v3-2026-12-28';
+const CACHE_NAME = 'tf-cifras-v4-2026-12-28';
 const ASSETS = [
   '/tf.cifras/',
   '/tf.cifras/index.html',
@@ -32,7 +32,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first para HTML e manifest.json para evitar ficar preso em versão antiga
   if (url.pathname.endsWith('/') || url.pathname.endsWith('.html') || url.pathname.endsWith('manifest.json')) {
     event.respondWith(
       fetch(event.request)
@@ -46,7 +45,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first para assets estáticos
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
