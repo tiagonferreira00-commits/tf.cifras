@@ -1,10 +1,10 @@
-const CACHE_NAME = 'tf-cifras-v11';
+const CACHE_NAME = 'tf-cifras-v13';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './Logo%20TF%20Cifras.jpeg',
-  './Logo%20TF%20Cifras.jpg'
+  './logo_tf_cifras_192x192.png',
+  './Logo_TF_Cifras_512x512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -13,9 +13,7 @@ self.addEventListener('install', (event) => {
       for (const asset of ASSETS) {
         try {
           await cache.add(asset);
-        } catch (err) {
-          // Ignora variação de extensão do logo se o arquivo não existir no repositório
-        }
+        } catch (err) {}
       }
     }).then(() => self.skipWaiting())
   );
