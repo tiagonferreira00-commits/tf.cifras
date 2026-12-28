@@ -1036,106 +1036,75 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     trocarTela('view-folder');
   }
 
-  var CHORD_CORE_RE = /^[A-G](?:#|b|♯|♭)?(?:m|maj|min|dim|aug|sus|add|º|°|\+|Δ|ø|M)?(?:\d{1,2})?(?:\([^)]+\))?(?:[#b♯♭]?d?\d{1,2}|sus\d|add\d|maj\d|dim\d|aug\d|\+|[-+])*(?:\/(?:[A-G](?:#|b|♯|♭)?|\d{1,2}))?$/;
-  var CHORD_SPLIT_RE = /(\s+|\|+|-+|–+|—+|x\d+|\(\d+x\))/;
-  var MARCADOR_SECAO_RE = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|pré-?refrão|bis|x\d+)\s*:?$/i;
-
-  function limparTokenCifra(token) {
-    return String(token || '').replace(/^[\s([{<|]+|[)\]}>|,.;:!?|]+$/g, '');
-  }
-
-  function tokenEhAcorde(token, contextoRico) {
-    if (!token) return false;
-    var limpo = limparTokenCifra(token);
-    if (!limpo || limpo.length > 16) return false;
-    if (MARCADOR_SECAO_RE.test(limpo)) return false;
-
-    if (/^(?:7M|M7|9|11|13|6|4|sus4|sus2|dim7?|aug|º|°|\+|ø|b5|#5|#9|b9|#11|b13)$/i.test(limpo)) {
-      return true;
-    }
-
-    if (!CHORD_CORE_RE.test(limpo)) return false;
-
-    if (/^[A-G]$/.test(limpo)) {
-      return Boolean(contextoRico);
-    }
-
-    if (/^(?:Am|Dm|Em|Cm|Bm|Fm|Gm)$/i.test(limpo)) {
-      return true;
-    }
-
-    return true;
-  }
-
-  function linhaPareceCifra(tokens) {
-    if (!tokens.length) return false;
-    var significativos = tokens.filter(function (t) {
-      var limpo = limparTokenCifra(t);
-      return limpo && !/^[|\-–—]+$/.test(limpo) && !/^x\d+$/i.test(limpo);
-    });
-    if (!significativos.length) return false;
-
-    var temMarcador = significativos.some(function (t) {
-      return MARCADOR_SECAO_RE.test(limparTokenCifra(t));
-    });
-
-    var temCifraComplexa = significativos.some(function (t) {
-      var limpo = limparTokenCifra(t);
-      return /[#b♯♭0-9/°º+øΔ]/.test(limpo) || /^(?:maj|min|dim|aug|sus|add|m\d)/i.test(limpo);
-    });
-
-    var acordes = 0;
-    significativos.forEach(function (t) {
-      if (tokenEhAcorde(t, true)) acordes++;
-    });
-
-    var proporcao = acordes / significativos.length;
-    if (acordes === significativos.length) return true;
-    if (significativos.length >= 2 && proporcao >= 0.5) return true;
-    if (temMarcador && acordes >= 1 && proporcao >= 0.34) return true;
-    if (temCifraComplexa && acordes >= 1 && significativos.length <= 3) return true;
-    return false;
-  }
-
-  function destacarLinhaDeCifras(linha) {
-    var partes = linha.split(CHORD_SPLIT_RE);
-    var tokens = partes.filter(function (p) { return p.trim().length > 0; });
-    if (!tokens.length) return esc(linha);
-
-    var ehLinhaCifra = linhaPareceCifra(tokens);
-    var temCifraComplexa = tokens.some(function (t) {
-      var limpo = limparTokenCifra(t);
-      return /[#b♯♭0-9/°º+øΔ]/.test(limpo) || /^(?:maj|min|dim|aug|sus|add|m\d)/i.test(limpo);
-    });
-
-    return partes.map(function (parte) {
-      if (!parte || !parte.trim()) return esc(parte);
-      var limpo = limparTokenCifra(parte);
-      if (!limpo || /^[|\-–—]+$/.test(limpo) || /^x\d+$/i.test(limpo)) {
-        return esc(parte);
-      }
-      var ehAcorde = ehLinhaCifra
-        ? tokenEhAcorde(parte, true)
-        : (temCifraComplexa && tokenEhAcorde(parte, false) && !/^[A-G]$/.test(limpo));
-
-      if (!ehAcorde) return esc(parte);
-
-      var idxIni = parte.indexOf(limpo);
-      if (idxIni === -1) return '<span class="cifra">' + esc(parte) + '</span>';
-      var antes = parte.slice(0, idxIni);
-      var depois = parte.slice(idxIni + limpo.length);
-      return esc(antes) + '<span class="cifra">' + esc(limpo) + '</span>' + esc(depois);
-    }).join('');
-  }
-
   function formatarCifra(txt) {
-    var normalizado = String(txt || '').replace(/\[([^\]]+)\]/g, function (_, acorde) {
+    var notaRe = '(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá)';
+    var acidenteRe = '(?:#|b|♯|♭|##|bb|x)?';
+    var qualidadeRe = '(?:maj|M|min|m|dim|aug|sus(?:2|4)?|add|no|alt|º|°|\\+|Δ|ø)?';
+    var extensaoRe = '(?:6\\/9|13|11|9|7|6|5|4|2)?';
+    var alteracoesRe = '(?:\\([^\\n)]*\\)|(?:b5|#5|b9|#9|#11|b13|alt|add9|add11|add13|maj7|M7|m7|7M|dim7|ø7))*';
+    var baixoRe = '(?:\\/' + notaRe + acidenteRe + '|\\/\\d{1,2})?';
+    var cifraTokenRe = new RegExp(
+      '^(?:' + notaRe + acidenteRe + qualidadeRe + extensaoRe + alteracoesRe + baixoRe + '|(?:7M|M7|m7b5|ø7|dim7|sus2|sus4|add9|b5|#5|b9|#9|#11|b13|alt))$',
+      'i'
+    );
+    var palavrasComuns = /^(?:A|E|O|AS|OS|UM|UMA|NO|NA|DO|DA|DE|EM|POR|COM|SEM|QUE|SE|SO|SÓ|AI|AÍ|LA|LÁ|SI|MI|FA|FÁ|SOL|DO|DÓ|RE|RÉ)$/i;
+    var marcadores = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|bis|x\d+):?$/i;
+
+    var texto = String(txt || '').replace(/\[([^\]]+)\]/g, function (_, acorde) {
       return '<span class="cifra">' + esc(acorde) + '</span>';
     });
-    var segmentos = normalizado.split(/(<span class="cifra">[\s\S]*?<\/span>)/g);
-    return segmentos.map(function (seg) {
-      if (seg.indexOf('<span class="cifra">') === 0) return seg;
-      return seg.split('\n').map(destacarLinhaDeCifras).join('\n');
+
+    return texto.split(/(<span class="cifra">[\s\S]*?<\/span>)/g).map(function (bloco) {
+      if (bloco.indexOf('<span class="cifra">') === 0) return bloco;
+
+      return bloco.split('\n').map(function (linha) {
+        var partes = linha.split(/(\s+|\|+|-+|–+|—+|x\d+)/);
+        var tokens = partes.filter(function (p) {
+          var t = p.replace(/^[\s([{<|]+|[)\]}>|,.;:!?|]+$/g, '');
+          return t && !/^[|\-–—]+$/.test(t) && !/^x\d+$/i.test(t);
+        });
+
+        if (!tokens.length) return esc(linha);
+
+        var qtdCifras = 0;
+        var temComplexa = false;
+        var temMarcador = false;
+
+        tokens.forEach(function (t) {
+          var limpo = t.replace(/^[\s([{<|]+|[)\]}>|,.;:!?|]+$/g, '');
+          if (marcadores.test(limpo)) { temMarcador = true; return; }
+          if (cifraTokenRe.test(limpo)) {
+            qtdCifras++;
+            if (/[#b♯♭0-9/°º+øΔ]|maj|min|dim|aug|sus|add|alt/i.test(limpo)) temComplexa = true;
+          }
+        });
+
+        var proporcao = qtdCifras / tokens.length;
+        var linhaDeCifras =
+          (qtdCifras === tokens.length) ||
+          (tokens.length >= 2 && proporcao >= 0.5) ||
+          (temMarcador && qtdCifras >= 1 && proporcao >= 0.34) ||
+          (temComplexa && qtdCifras >= 1 && tokens.length <= 3);
+
+        return partes.map(function (parte) {
+          if (!parte || !parte.trim()) return esc(parte);
+          var limpo = parte.replace(/^[\s([{<|]+|[)\]}>|,.;:!?|]+$/g, '');
+          if (!limpo || /^[|\-–—]+$/.test(limpo) || /^x\d+$/i.test(limpo)) return esc(parte);
+
+          var ehComplexa = /[#b♯♭0-9/°º+øΔ]|maj|min|dim|aug|sus|add|alt/i.test(limpo);
+          var ehLetraIsolada = /^[A-G]$/i.test(limpo) && !/[#b♯♭0-9/]/.test(parte);
+          var reconhecer = cifraTokenRe.test(limpo) && (
+            linhaDeCifras ||
+            (ehComplexa && !palavrasComuns.test(limpo))
+          ) && !(ehLetraIsolada && palavrasComuns.test(limpo) && !linhaDeCifras);
+
+          if (!reconhecer) return esc(parte);
+
+          var idx = parte.indexOf(limpo);
+          if (idx === -1) return '<span class="cifra">' + esc(parte) + '</span>';
+          return esc(parte.slice(0, idx)) + '<span class="cifra">' + esc(limpo) + '</span>' + esc(parte.slice(idx + limpo.length));
+        }).join('');
+      }).join('\n');
     }).join('');
   }
 
