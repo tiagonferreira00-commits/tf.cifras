@@ -1,21 +1,17 @@
-const CACHE_NAME = 'tf-cifras-v13';
+const CACHE_NAME = 'tf-cifras-v3-2026-12-28';
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './logo_tf_cifras_192x192.png',
-  './Logo_TF_Cifras_512x512.png'
+  '/tf.cifras/',
+  '/tf.cifras/index.html',
+  '/tf.cifras/manifest.json',
+  '/tf.cifras/sw.js',
+  '/tf.cifras/logo_tf_cifras_192x192.png',
+  '/tf.cifras/Logo_TF_Cifras_512x512.png'
 ];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      for (const asset of ASSETS) {
-        try {
-          await cache.add(asset);
-        } catch (err) {}
-      }
-    }).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
   );
 });
 
@@ -33,32 +29,30 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === 'navigate') {
+  // Network-first para HTML e manifest.json para evitar ficar preso em versão antiga
+  if (url.pathname.endsWith('/') || url.pathname.endsWith('.html') || url.pathname.endsWith('manifest.json')) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/tf.cifras/')))
     );
     return;
   }
 
+  // Cache-first para assets estáticos
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
-          return response;
-        }
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
         return response;
       });
     })
