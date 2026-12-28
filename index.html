@@ -648,7 +648,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 </div>
 
 <script>
-  var STORAGE_KEY = 'biblioteca_cifras_missa_v13';
+  var STORAGE_KEY = 'biblioteca_cifras_missa_v14';
 
   var CORES_LETRA = [
     { id: 'branco', nome: 'Branco', hex: '#ffffff' },
@@ -1089,7 +1089,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 
     function ehCifraValida(token, contextoLinhaCifra) {
       var limpo = limparBordas(token);
-      if (!limpo || limpo.length > 40) return false;
+      if (!limpo || limpo.length > 48) return false;
       if (marcadoresSecao.test(limpo)) return false;
 
       if (palavrasComunsPt.test(limpo) && !/[#b♯♭0-9/()°º+øØΔ]/.test(limpo) && !contextoLinhaCifra) {
@@ -1098,7 +1098,6 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 
       if (ehComplexaOuAlterada(limpo)) {
         if (cifraRe.test(limpo)) return true;
-        // Fallback ultra-abrangente para variações exóticas (ex: C7(b5,#9)(b13)/G#, m7(b5,9)/Bb)
         var semParens = limpo.replace(/[()]/g, '');
         if (/^(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?(?:maj|min|m|dim|aug|sus|add|alt|ø|Ø|°|º|\+|Δ)?[0-9#b♯♭,+/+-]*(?:\/(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?|[0-9]{1,2})?$/i.test(semParens)) {
           return true;
@@ -1120,8 +1119,8 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       if (bloco.indexOf('<span class="cifra">') === 0) return bloco;
 
       return bloco.split('\n').map(function (linha) {
-        // Agrupa tokens preservando espaços, barras de compasso e traços, sem quebrar parênteses de cifras
-        var partes = linha.split(/(\s+|\|+|-+|–+|—+|x\d+)/);
+        // Não quebra dentro de parênteses (...) nem em alterações como 9- / 5- / b5-
+        var partes = linha.split(/(\s+|\|+|-+|–+|—+|x\d+)(?![^()]*\))/);
         var tokensSignificativos = partes.filter(function (p) {
           var limpo = limparBordas(p);
           return limpo && !/^[|\-–—]+$/.test(limpo) && !/^x\d+$/i.test(limpo);
@@ -1471,3 +1470,4 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 </script>
 </body>
 </html>
+Exibindo index-v6.html.
