@@ -20,7 +20,7 @@
       "purpose": "any"
     },
     {
-      "src": "./Logo_TF_Cifras_512x512.png",
+      "src": "./logo_tf_cifras_512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
