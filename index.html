@@ -184,14 +184,19 @@
       font-size: 0.84rem;
       transition: opacity 0.2s ease, color 0.2s ease;
     }
-    .splash-handle-row:hover { color: var(--chord-color); }
+    .splash-handle-row:hover {
+      color: var(--chord-color);
+    }
     .splash-handle-net {
       font-size: 0.72rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ui-muted-color);
     }
-    .splash-handle-value { font-weight: 500; letter-spacing: 0.02em; }
+    .splash-handle-value {
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
     @keyframes splashLogoIn {
       0% { opacity: 0; transform: translateY(16px) scale(0.94); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -310,7 +315,9 @@
       align-items: flex-end;
       gap: 10px;
     }
-    @media (max-width: 650px) { .fab-container { right: 22px; bottom: 22px; } }
+    @media (max-width: 650px) {
+      .fab-container { right: 22px; bottom: 22px; }
+    }
     .fab-menu {
       display: flex;
       flex-direction: column;
@@ -322,7 +329,11 @@
       transform-origin: bottom right;
       transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .fab-container.open .fab-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .fab-container.open .fab-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
     .fab-option {
       display: inline-flex;
       align-items: center;
@@ -339,7 +350,11 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
-    .fab-option:hover { background: var(--glass-surface-hover); border-color: var(--arrow-color); transform: translateX(-3px); }
+    .fab-option:hover {
+      background: var(--glass-surface-hover);
+      border-color: var(--arrow-color);
+      transform: translateX(-3px);
+    }
     .fab-main {
       width: 56px;
       height: 56px;
@@ -358,8 +373,15 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease;
     }
-    .fab-main:hover { background: var(--glass-surface-hover); border-color: var(--arrow-color); }
-    .fab-container.open .fab-main { transform: rotate(45deg); background: var(--glass-surface-hover); border-color: var(--arrow-color); }
+    .fab-main:hover {
+      background: var(--glass-surface-hover);
+      border-color: var(--arrow-color);
+    }
+    .fab-container.open .fab-main {
+      transform: rotate(45deg);
+      background: var(--glass-surface-hover);
+      border-color: var(--arrow-color);
+    }
 
     .folder-card, .song-item {
       background: var(--glass-surface); border: 1px solid var(--glass-line); border-radius: 16px;
@@ -405,9 +427,21 @@
       width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--glass-line);
       background: rgba(18, 19, 28, 0.96); color: #ffffff; font-size: 0.95rem;
     }
-    .modal select { color-scheme: dark; cursor: pointer; }
-    .modal select option, .modal select optgroup { background-color: #12131c; color: #ffffff; }
-    .modal select option:checked, .modal select option:hover, .modal select option:focus { background-color: #2b2f40; color: #ffffff; }
+    .modal select {
+      color-scheme: dark;
+      cursor: pointer;
+    }
+    .modal select option,
+    .modal select optgroup {
+      background-color: #12131c;
+      color: #ffffff;
+    }
+    .modal select option:checked,
+    .modal select option:hover,
+    .modal select option:focus {
+      background-color: #2b2f40;
+      color: #ffffff;
+    }
     .modal textarea { min-height: 150px; font-family: var(--song-font); resize: vertical; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
     .color-palette, .font-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -553,7 +587,7 @@
     <label>Cores das Letras</label><div id="palette-letra" class="color-palette"></div>
     <label>Cores das Cifras</label><div id="palette-cifra" class="color-palette"></div>
     <label>Cores do Fundo</label><div id="palette-fundo" class="color-palette"></div>
-    <label>Cores dos Contornos</label><div id="palette-contorno" class="color-palette"></div>
+    <label>Cores dos Contornos </label><div id="palette-contorno" class="color-palette"></div>
     <label>Cores das Setas</label><div id="palette-tema" class="color-palette"></div>
     <div class="color-preview"><div><span class="cifra">D7(9)   B7(9-)   Em7(5-)   A7(5+)</span>
 Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
@@ -612,7 +646,6 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     </div>
   </div>
 </div>
-
 <script>
   var STORAGE_KEY = 'biblioteca_cifras_missa_v16';
 
@@ -634,12 +667,42 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   ];
 
   var FUNDOS = [
-    { id: 'cristal', nome: 'Bem translúcido', hex: '#ffffff', base: '#060609', glow1: 'rgba(255, 255, 255, 0.10)', glow2: 'rgba(255, 255, 255, 0.05)', glow3: 'rgba(255, 255, 255, 0.07)', surface: 'rgba(255, 255, 255, 0.03)', hover: 'rgba(255, 255, 255, 0.08)' },
-    { id: 'branco', nome: 'Branco névoa', hex: '#f8fafc', base: '#0a0c10', glow1: 'rgba(248, 250, 252, 0.18)', glow2: 'rgba(226, 232, 240, 0.12)', glow3: 'rgba(248, 250, 252, 0.14)', surface: 'rgba(255, 255, 255, 0.09)', hover: 'rgba(255, 255, 255, 0.17)' },
-    { id: 'ambar', nome: 'Âmbar suave', hex: '#ff8c00', base: '#0d0702', glow1: 'rgba(255, 140, 0, 0.24)', glow2: 'rgba(255, 168, 52, 0.14)', glow3: 'rgba(234, 88, 12, 0.18)', surface: 'rgba(255, 140, 0, 0.08)', hover: 'rgba(255, 140, 0, 0.16)' },
-    { id: 'safira', nome: 'Safira', hex: '#60a5fa', base: '#030812', glow1: 'rgba(59, 130, 246, 0.24)', glow2: 'rgba(96, 165, 250, 0.14)', glow3: 'rgba(37, 99, 235, 0.18)', surface: 'rgba(59, 130, 246, 0.09)', hover: 'rgba(59, 130, 246, 0.18)' },
-    { id: 'esmeralda', nome: 'Esmeralda', hex: '#34d399', base: '#030d09', glow1: 'rgba(16, 185, 129, 0.23)', glow2: 'rgba(52, 211, 153, 0.14)', glow3: 'rgba(5, 150, 105, 0.18)', surface: 'rgba(16, 185, 129, 0.09)', hover: 'rgba(16, 185, 129, 0.18)' },
-    { id: 'ametista', nome: 'Ametista', hex: '#c084fc', base: '#090410', glow1: 'rgba(168, 85, 247, 0.24)', glow2: 'rgba(192, 132, 252, 0.14)', glow3: 'rgba(126, 34, 206, 0.18)', surface: 'rgba(168, 85, 247, 0.09)', hover: 'rgba(168, 85, 247, 0.18)' }
+    {
+      id: 'cristal', nome: 'Bem translúcido', hex: '#ffffff',
+      base: '#060609',
+      glow1: 'rgba(255, 255, 255, 0.10)', glow2: 'rgba(255, 255, 255, 0.05)', glow3: 'rgba(255, 255, 255, 0.07)',
+      surface: 'rgba(255, 255, 255, 0.03)', hover: 'rgba(255, 255, 255, 0.08)'
+    },
+    {
+      id: 'branco', nome: 'Branco névoa', hex: '#f8fafc',
+      base: '#0a0c10',
+      glow1: 'rgba(248, 250, 252, 0.18)', glow2: 'rgba(226, 232, 240, 0.12)', glow3: 'rgba(248, 250, 252, 0.14)',
+      surface: 'rgba(255, 255, 255, 0.09)', hover: 'rgba(255, 255, 255, 0.17)'
+    },
+    {
+      id: 'ambar', nome: 'Âmbar suave', hex: '#ff8c00',
+      base: '#0d0702',
+      glow1: 'rgba(255, 140, 0, 0.24)', glow2: 'rgba(255, 168, 52, 0.14)', glow3: 'rgba(234, 88, 12, 0.18)',
+      surface: 'rgba(255, 140, 0, 0.08)', hover: 'rgba(255, 140, 0, 0.16)'
+    },
+    {
+      id: 'safira', nome: 'Safira', hex: '#60a5fa',
+      base: '#030812',
+      glow1: 'rgba(59, 130, 246, 0.24)', glow2: 'rgba(96, 165, 250, 0.14)', glow3: 'rgba(37, 99, 235, 0.18)',
+      surface: 'rgba(59, 130, 246, 0.09)', hover: 'rgba(59, 130, 246, 0.18)'
+    },
+    {
+      id: 'esmeralda', nome: 'Esmeralda', hex: '#34d399',
+      base: '#030d09',
+      glow1: 'rgba(16, 185, 129, 0.23)', glow2: 'rgba(52, 211, 153, 0.14)', glow3: 'rgba(5, 150, 105, 0.18)',
+      surface: 'rgba(16, 185, 129, 0.09)', hover: 'rgba(16, 185, 129, 0.18)'
+    },
+    {
+      id: 'ametista', nome: 'Ametista', hex: '#c084fc',
+      base: '#090410',
+      glow1: 'rgba(168, 85, 247, 0.24)', glow2: 'rgba(192, 132, 252, 0.14)', glow3: 'rgba(126, 34, 206, 0.18)',
+      surface: 'rgba(168, 85, 247, 0.09)', hover: 'rgba(168, 85, 247, 0.18)'
+    }
   ];
 
   var CONTORNOS = [
@@ -730,7 +793,8 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   }
 
   function mesclarPastasPadrao(pastasSalvas) {
-    var base = [], ids = {};
+    var base = [];
+    var ids = {};
     if (Array.isArray(pastasSalvas)) {
       pastasSalvas.forEach(function (p) {
         if (!p || !p.id) return;
@@ -739,7 +803,10 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       });
     }
     DADOS_PADRAO.pastas.forEach(function (padrao) {
-      if (!ids[padrao.id]) { ids[padrao.id] = true; base.push({ id: padrao.id, nome: padrao.nome, parentId: null }); }
+      if (!ids[padrao.id]) {
+        ids[padrao.id] = true;
+        base.push({ id: padrao.id, nome: padrao.nome, parentId: null });
+      }
     });
     return base;
   }
@@ -830,7 +897,8 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     if (!el) return;
     if (!el.childNodes.length) prepararMarca();
     clearTimeout(marcaSettleTimer);
-    el.classList.remove('is-animating', 'is-settled');
+    el.classList.remove('is-animating');
+    el.classList.remove('is-settled');
     void el.offsetWidth;
     el.classList.add('is-animating');
     marcaSettleTimer = setTimeout(function () {
@@ -850,9 +918,13 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   function atualizarFabContexto(telaId) {
     var btnSub = document.getElementById('fab-nova-subpasta');
     if (!btnSub) return;
-    if (telaId !== 'view-folder' || !pastaAtualId) { btnSub.style.display = 'none'; return; }
+    if (telaId !== 'view-folder' || !pastaAtualId) {
+      btnSub.style.display = 'none';
+      return;
+    }
     var pastaAtual = db.pastas.find(function (p) { return p.id === pastaAtualId; });
-    btnSub.style.display = (pastaAtual && !pastaAtual.parentId) ? 'inline-flex' : 'none';
+    var podeCriarSubpasta = Boolean(pastaAtual && !pastaAtual.parentId);
+    btnSub.style.display = podeCriarSubpasta ? 'inline-flex' : 'none';
   }
 
   function fecharFab() {
@@ -965,72 +1037,132 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 
   function formatarCifra(txt) {
     try {
-      var chordRe = /^(?:[A-G]|H|D[óo]|R[ée]|Mi|F[áa]|L[áa]|Do|Re|Fa|Sol|La|Si)(?:##|bb|♯|♭|#|b|x)?(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\+|Δ|7M|M7|m7b5)?(?:13|11|9|7|6|5|4|2)?(?:\([^)\n]*\)|[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\/9|7\/9|7\/11)*(?:\/(?:(?:[A-G]|H|D[óo]|R[ée]|Mi|F[áa]|L[áa]|Do|Re|Fa|Sol|La|Si)(?:##|bb|♯|♭|#|b|x)?(?:\([^)\n]*\))?|\d{1,2}))*$/i;
-      var simplesRe = /^(?:A|B|C|D|E|F|G|H|Am|Bm|Cm|Dm|Em|Fm|Gm|Hm|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá)$/i;
-      var palavrasPtRe = /^(?:A|E|O|AS|OS|UM|UMA|NO|NA|DO|DA|DE|EM|POR|COM|SEM|QUE|SE|SO|SÓ|AI|AÍ|LA|LÁ|SI|MI|FA|FÁ|SOL|DÓ|RE|RÉ|OH|AH|UH|EU|TU|ELE|ELA|NOS|NÓS|VOS|VÓS|MAS|OU|JA|JÁ|SOU|FOI|VAI|VEM|PRA|PARA|COMIGO|CONTIGO|MAR|PAI|MAE|MÃE|LUZ|PAZ|FE|FÉ|CEU|CÉU|REI|DOM|TOM)$/i;
+      var texto = String(txt || '').replace(/\r\n?/g, '\n').replace(/\u00A0/g, ' ');
+      var linhas = texto.split('\n');
+
+      var notaRe = '(?:[A-G]|H|D[óo]|R[ée]|Mi|F[áa]|L[áa]|Do|Re|Fa|Sol|La|Si)';
+      var acidRe = '(?:##|bb|♯|♭|#|b|x)?';
+      var qualRe = '(?:maj|M|min|m|dim|aug|sus|add|alt|º|°|o|ø|Ø|\\+|Δ|7M|M7|m7b5)?';
+      var extRe = '(?:13|11|9|7|6|5|4|2)?';
+      var sufRe = '(?:\\([^\\n)]*\\)|[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\\/9|7\\/9|7\\/11)*';
+      var baixoRe = '(?:\\/' + notaRe + acidRe + '(?:\\([^\\n)]*\\))?|\\/\\d{1,2})*';
+      var chordRe = new RegExp('^' + notaRe + acidRe + qualRe + extRe + sufRe + baixoRe + '$', 'i');
+
       var secaoRe = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|bis|x\d+):?$/i;
       var tabLineRe = /^(?:[eEBGDA][|#b]?|tab)\s*[:|]?[\s\d\-\/hpb~x|()r]+$/i;
       var tabNoteRe = /^\d{1,2}(?:[hpb~\/]\d{1,2})*$/i;
 
-      function limpar(tok) {
-        return String(tok || '').replace(/^[\s\[{<|]+|[>\]}|,;!?]+$/g, '');
+      var prefixRe = /^[\s\[{(<|"'“‘]+/;
+      var suffixRe = /[\s\]})>|"'”’.,;:!?]+$/;
+
+      function splitToken(tok) {
+        var s = String(tok || '');
+        var preM = s.match(prefixRe);
+        var pre = preM ? preM[0] : '';
+        var rest = s.slice(pre.length);
+        var sufM = rest.match(suffixRe);
+        var suf = sufM ? sufM[0] : '';
+        var core = rest.slice(0, rest.length - suf.length);
+        return { pre: pre, core: core, suf: suf };
       }
 
-      function ehInequivoca(limpo) {
-        if (!limpo || palavrasPtRe.test(limpo)) return false;
-        if (/[#b♯♭\/()°º+øØΔ]|maj|min|dim|aug|sus|add|alt/i.test(limpo)) {
-          return chordRe.test(limpo);
-        }
-        return false;
+      function ehAcorde(core) {
+        if (!core || core.length > 64) return false;
+        if (/^[|\-–—]+$/.test(core) || /^x\d+$/i.test(core)) return false;
+        if (secaoRe.test(core)) return false;
+        return chordRe.test(core);
       }
 
-      function ehValida(tok, ctxLinha) {
-        var limpo = limpar(tok);
-        if (!limpo || limpo.length > 64 || secaoRe.test(limpo)) return false;
-        if (ehInequivoca(limpo)) return true;
-        if (ctxLinha && simplesRe.test(limpo)) return true;
-        return chordRe.test(limpo) && ctxLinha;
+      function ehComplexo(core) {
+        return /[#b♯♭\/()°º+øØΔ]|maj|min|dim|aug|sus|add|alt|7M|M7|m7b5/i.test(core);
       }
 
-      return String(txt || '').split('\n').map(function (linha) {
-        var isTab = tabLineRe.test(linha.trim());
+      var meta = linhas.map(function (linha) {
+        var trimmed = linha.trim();
+        if (!trimmed) return { tipo: 'vazia', partes: [], acordes: 0, sig: 0, prop: 0, complexo: false };
+        if (tabLineRe.test(trimmed)) return { tipo: 'tab', partes: linha.split(/(\s+|\|+)/), acordes: 0, sig: 0, prop: 1, complexo: true };
+
         var partes = linha.split(/(\s+|\|+)/);
-        var sig = partes.filter(function (p) {
-          var l = limpar(p);
-          return l && !/^[|\-–—]+$/.test(l) && !/^x\d+$/i.test(l);
-        });
-        if (!sig.length) return esc(linha);
+        var sig = 0;
+        var acordes = 0;
+        var complexo = false;
 
-        var qtd = 0, ineq = false, temSec = false;
-        sig.forEach(function (t) {
-          var l = limpar(t);
-          if (secaoRe.test(l)) { temSec = true; return; }
-          if (ehValida(l, true) || (isTab && tabNoteRe.test(l))) {
-            qtd++;
-            if (ehInequivoca(l)) ineq = true;
+        partes.forEach(function (p) {
+          if (!p || !p.trim() || /^[|]+$/.test(p)) return;
+          var sp = splitToken(p);
+          if (!sp.core || /^[|\-–—]+$/.test(sp.core) || /^x\d+$/i.test(sp.core)) return;
+          if (secaoRe.test(sp.core)) return;
+          sig++;
+          if (ehAcorde(sp.core)) {
+            acordes++;
+            if (ehComplexo(sp.core)) complexo = true;
           }
         });
 
-        var prop = qtd / sig.length;
-        var linhaCifra = isTab || qtd === sig.length || (sig.length >= 2 && prop >= 0.35) || (temSec && qtd >= 1 && prop >= 0.2) || (ineq && qtd >= 1 && sig.length <= 8);
+        var prop = sig ? (acordes / sig) : 0;
+        var porProporcao = sig > 0 && (prop >= 0.45 || (complexo && prop >= 0.30));
 
-        return partes.map(function (parte) {
+        return {
+          tipo: porProporcao ? 'cifra' : 'letra',
+          partes: partes,
+          acordes: acordes,
+          sig: sig,
+          prop: prop,
+          complexo: complexo
+        };
+      });
+
+      for (var i = 0; i < meta.length; i++) {
+        var cur = meta[i];
+        if (cur.tipo === 'vazia' || cur.tipo === 'tab') continue;
+
+        var nextIdx = i + 1;
+        while (nextIdx < meta.length && meta[nextIdx].tipo === 'vazia') nextIdx++;
+        var next = nextIdx < meta.length ? meta[nextIdx] : null;
+
+        if (cur.tipo === 'letra' && cur.acordes >= 1 && cur.prop >= 0.20) {
+          if (next && next.tipo === 'letra' && next.acordes === 0) {
+            cur.tipo = 'cifra';
+          }
+        }
+      }
+
+      return linhas.map(function (linha, idx) {
+        var m = meta[idx];
+        if (m.tipo === 'vazia') return esc(linha);
+
+        if (m.tipo === 'tab') {
+          return m.partes.map(function (p) {
+            if (!p || !p.trim() || /^[|]+$/.test(p)) return esc(p);
+            var sp = splitToken(p);
+            if (sp.core && tabNoteRe.test(sp.core)) {
+              return esc(sp.pre) + '<span class="cifra">' + esc(sp.core) + '</span>' + esc(sp.suf);
+            }
+            return esc(p);
+          }).join('');
+        }
+
+        var linhaDeCifra = (m.tipo === 'cifra');
+
+        return m.partes.map(function (parte) {
           if (!parte) return '';
           if (!parte.trim() || /^[|]+$/.test(parte)) return esc(parte);
-          var l = limpar(parte);
-          if (!l || /^[|\-–—]+$/.test(l) || /^x\d+$/i.test(l)) return esc(parte);
-          if (isTab && tabNoteRe.test(l)) return '<span class="cifra">' + esc(parte) + '</span>';
-          if (!ehValida(l, linhaCifra)) return esc(parte);
-          var idx = parte.indexOf(l);
-          if (idx === -1) return '<span class="cifra">' + esc(parte) + '</span>';
-          return esc(parte.slice(0, idx)) + '<span class="cifra">' + esc(l) + '</span>' + esc(parte.slice(idx + l.length));
+          var sp = splitToken(parte);
+          if (!sp.core) return esc(parte);
+
+          if (linhaDeCifra && ehAcorde(sp.core)) {
+            return esc(sp.pre) + '<span class="cifra">' + esc(sp.core) + '</span>' + esc(sp.suf);
+          }
+          if (!linhaDeCifra && ehComplexo(sp.core) && ehAcorde(sp.core) && m.prop >= 0.25) {
+            return esc(sp.pre) + '<span class="cifra">' + esc(sp.core) + '</span>' + esc(sp.suf);
+          }
+          return esc(parte);
         }).join('');
       }).join('\n');
     } catch (e) {
       return esc(txt);
     }
   }
-
   function abrirPlayer(id) {
     var m = db.musicas.find(function (x) { return x.id === id; }); if (!m) return;
     musicaAtualId = id; pastaAtualId = m.pastaId;
@@ -1047,11 +1179,14 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   }
 
   function coletarDescendentes(pastaId) {
-    var bloqueados = {}, fila = [pastaId];
+    var bloqueados = {};
+    var fila = [pastaId];
     while (fila.length) {
       var atual = fila.shift();
       bloqueados[atual] = true;
-      db.pastas.forEach(function (p) { if (p.parentId === atual && !bloqueados[p.id]) fila.push(p.id); });
+      db.pastas.forEach(function (p) {
+        if (p.parentId === atual && !bloqueados[p.id]) fila.push(p.id);
+      });
     }
     return bloqueados;
   }
@@ -1060,11 +1195,14 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     var s = document.getElementById(id); s.innerHTML = '';
     if (raiz) { var o = document.createElement('option'); o.value = ''; o.textContent = 'Raiz'; s.appendChild(o); }
     var bloqueados = excluirId ? coletarDescendentes(excluirId) : {};
+
     function adicionarNivel(parentId, nivel) {
       var filhos = db.pastas.filter(function (p) { return (p.parentId || null) === parentId; });
       filhos.forEach(function (p) {
         if (bloqueados[p.id]) return;
-        var prefixo = nivel === 0 ? '' : '\u00A0\u00A0'.repeat(nivel - 1) + '↳ ';
+        var prefixo = nivel === 0
+          ? ''
+          : '\u00A0\u00A0'.repeat(nivel - 1) + '↳ ';
         var o = document.createElement('option');
         o.value = p.id;
         o.textContent = prefixo + p.nome;
@@ -1124,21 +1262,35 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       var valor = Math.round(eased * 100);
       if (fill) fill.style.width = valor + '%';
       if (pct) pct.textContent = valor + '%';
-      if (ratio < 1) splashRafId = requestAnimationFrame(tick);
-      else fecharSplash();
+      if (ratio < 1) {
+        splashRafId = requestAnimationFrame(tick);
+      } else {
+        fecharSplash();
+      }
     }
     splashRafId = requestAnimationFrame(tick);
   }
 
   document.getElementById('splash-screen').onclick = fecharSplash;
-  document.querySelectorAll('[data-splash-link]').forEach(function (a) { a.onclick = function (e) { e.stopPropagation(); }; });
+  document.querySelectorAll('[data-splash-link]').forEach(function (a) {
+    a.onclick = function (e) { e.stopPropagation(); };
+  });
   document.getElementById('brand-title').onclick = animarMarca;
 
   document.getElementById('fab-main').onclick = function (e) { e.stopPropagation(); alternarFab(); };
   document.getElementById('fab-container').onclick = function (e) { e.stopPropagation(); };
-  document.getElementById('fab-nova-pasta').onclick = function () { fecharFab(); abrirModalPasta('pasta', '', 'Criar Nova Pasta'); };
-  document.getElementById('fab-nova-subpasta').onclick = function () { fecharFab(); abrirModalPasta('subpasta', pastaAtualId || '', 'Criar Subpasta'); };
-  document.getElementById('fab-nova-cifra').onclick = function () { fecharFab(); abrirNovaMusica(); };
+  document.getElementById('fab-nova-pasta').onclick = function () {
+    fecharFab();
+    abrirModalPasta('pasta', '', 'Criar Nova Pasta');
+  };
+  document.getElementById('fab-nova-subpasta').onclick = function () {
+    fecharFab();
+    abrirModalPasta('subpasta', pastaAtualId || '', 'Criar Subpasta');
+  };
+  document.getElementById('fab-nova-cifra').onclick = function () {
+    fecharFab();
+    abrirNovaMusica();
+  };
 
   document.getElementById('btn-configuracoes').onclick = function (e) { e.stopPropagation(); fecharMenus(); document.getElementById('settings-menu').classList.toggle('open'); };
   document.getElementById('btn-acoes-pasta').onclick = function (e) { e.stopPropagation(); fecharMenus(); document.getElementById('folder-menu').classList.toggle('open'); };
@@ -1168,7 +1320,11 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       titulo: 'Limpar recentes?',
       mensagem: 'Tem certeza que deseja limpar todo o histórico de músicas visitadas recentemente?',
       textoBotao: 'Limpar',
-      onConfirm: function () { db.recentes = []; salvarDados(); renderizarRecentes(); }
+      onConfirm: function () {
+        db.recentes = [];
+        salvarDados();
+        renderizarRecentes();
+      }
     });
   };
 
@@ -1203,7 +1359,11 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     if (!t || !pid) return;
     if (musicaEditandoId) {
       var m = db.musicas.find(function (x) { return x.id === musicaEditandoId; });
-      if (m) { m.titulo = t; m.pastaId = pid; m.conteudo = conteudo; }
+      if (m) {
+        m.titulo = t;
+        m.pastaId = pid;
+        m.conteudo = conteudo;
+      }
     } else {
       db.musicas.push({ id: 'm_' + Date.now(), pastaId: pid, titulo: t, conteudo: conteudo });
     }
@@ -1216,7 +1376,11 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   document.getElementById('btn-cancelar-mover').onclick = fecharModais;
 
   document.getElementById('btn-confirm-cancelar').onclick = fecharConfirmacao;
-  document.getElementById('btn-confirm-acao').onclick = function () { var fn = acaoConfirmacaoPendente; fecharConfirmacao(); if (typeof fn === 'function') fn(); };
+  document.getElementById('btn-confirm-acao').onclick = function () {
+    var fn = acaoConfirmacaoPendente;
+    fecharConfirmacao();
+    if (typeof fn === 'function') fn();
+  };
 
   document.getElementById('btn-voltar-pastas').onclick = function () {
     var p = db.pastas.find(function (x) { return x.id === pastaAtualId; });
@@ -1234,6 +1398,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     if (qtdSubpastas > 0) detalhes.push(qtdSubpastas + ' subpasta(s)');
     if (qtdCifras > 0) detalhes.push(qtdCifras + ' cifra(s)');
     var extra = detalhes.length ? ' Isso também apagará ' + detalhes.join(' e ') + '.' : '';
+
     abrirConfirmacao({
       titulo: 'Excluir pasta?',
       mensagem: 'Tem certeza que deseja excluir "' + (pasta ? pasta.nome : 'esta pasta') + '"?' + extra,
@@ -1245,8 +1410,13 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
         db.musicas = db.musicas.filter(function (m) { return !bloqueados[m.pastaId]; });
         db.recentes = (db.recentes || []).filter(function (r) { return musicasRemovidas.indexOf(r.musicaId) === -1; });
         salvarDados();
-        if (paiId) abrirPasta(paiId);
-        else { pastaAtualId = null; trocarTela('view-library'); renderizarBiblioteca(); }
+        if (paiId) {
+          abrirPasta(paiId);
+        } else {
+          pastaAtualId = null;
+          trocarTela('view-library');
+          renderizarBiblioteca();
+        }
       }
     });
   };
