@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.tiagonferreira00_commits.twa"
-        "sha256_cert_fingerprints": ["01:19:55:6E:27:DB:89:62:6C:F6:F6:A5:83:78:66:CA:9E:06:FB:0F:2F:F1:DF:64:96:E9:70:52:40:DA:8F:34"]
+        "sha256_cert_fingerprints": ["F6:4A:F2:E0:A3:2B:FB:9B:A9:67:C2:67:33:4B:74:EC:32:44:EE:89:AF:E7:A7:9E:E1:0A:A9:C3:19:51:E6:F5"]
       }
     }]
