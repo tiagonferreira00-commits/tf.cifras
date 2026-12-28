@@ -2,8 +2,8 @@
   "name": "TF Cifras",
   "short_name": "TF Cifras",
   "description": "Biblioteca de cifras e letras desenvolvida por @ferreiraav7.",
-  "start_url": "/tf.cifras/",
-  "scope": "/tf.cifras/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": [
     "standalone",
