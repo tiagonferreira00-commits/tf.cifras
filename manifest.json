@@ -4,14 +4,15 @@
   "description": "Biblioteca de cifras e letras desenvolvida por @ferreiraav7.",
   "start_url": "/tf.cifras/",
   "scope": "/tf.cifras/",
-  "display": "fullscreen",
+  "display": "standalone",
   "display_override": [
-    "fullscreen",
-    "standalone"
+    "standalone",
+    "fullscreen"
   ],
   "orientation": "portrait",
   "background_color": "#060609",
   "theme_color": "#060609",
+  "lang": "pt-BR",
   "icons": [
     {
       "src": "./logo_tf_cifras_192x192.png",
@@ -20,11 +21,10 @@
       "purpose": "any"
     },
     {
-      "src": "./logo_tf_cifras_512x512.png",
+      "src": "./Logo_TF_Cifras_512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "lang": "pt"
+  ]
 }
