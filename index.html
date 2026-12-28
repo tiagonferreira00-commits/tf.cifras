@@ -648,7 +648,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 </div>
 
 <script>
-  var STORAGE_KEY = 'biblioteca_cifras_missa_v12';
+  var STORAGE_KEY = 'biblioteca_cifras_missa_v13';
 
   var CORES_LETRA = [
     { id: 'branco', nome: 'Branco', hex: '#ffffff' },
@@ -1037,45 +1037,46 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   }
 
   function formatarCifra(txt) {
-    // Parser completo para cifras simples, alteradas, estendidas, cifragens brasileiras/europeias,
-    // baixos invertidos, parênteses múltiplos, encadeados ou abertos/incompletos.
-    var notaBase = '(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá|H)';
-    var acidente = '(?:#|b|♯|♭|##|bb|x|𝄪|𝄫)?';
-    var qualidade = '(?:maj|M|min|m|dim|aug|sus(?:2|4)?|add|no|alt|º|°|\\+|Δ|ø|Ø|ø7|Ø7|m7b5|7M|M7|dim7)?';
-    var extensao = '(?:13|11|9|7|6|5|4|2)?';
-    var grupoAlteracao = '(?:' +
-      '\\([^\\n)]*\\)' +
-      '|\\([^\\n)]*$' +
-      '|(?:maj|M|min|m|dim|aug|sus(?:2|4)?|add(?:9|11|13)?|no|alt|º|°|\\+|Δ|ø|Ø|7M|M7|m7|6\\/9|7\\/9|7\\/11|7\\(4\\/9\\))' +
-      '|(?:b5|#5|b9|#9|#11|b13|5-|5\\+|9\\+|9-|7-|7\\+|11\\+|13-|13\\+|#4|b6|#6)' +
-    ')';
-    var baixo = '(?:\\/' + notaBase + acidente + '(?:\\([^\\n)]*\\)|\\([^\\n)]*$)?|\\/\\d{1,2})?';
+    var notaInglesa = '(?:[A-G]|H)';
+    var notaSolfejo = '(?:Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)';
+    var notaAlema = '(?:Ges|Des|As|Es|Hes|B|H)';
+    var notaRomana = '(?:b|#)?(?:VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)';
+    var notaNashville = '(?:b|#)?[1-7]';
+    var notaBase = '(?:' + notaSolfejo + '|' + notaInglesa + '|' + notaAlema + '|' + notaRomana + '|' + notaNashville + ')';
 
-    var cifraCompletaRe = new RegExp(
+    var acidente = '(?:𝄪|𝄫|##|bb|♯|♭|#|b|x)?';
+    var qualidade = '(?:' +
+      'maj(?:7|9|11|13)?|M(?:7|9|11|13)?|min(?:7|9|11|13)?|m(?:7|9|11|13)?|' +
+      'dim(?:7)?|aug(?:7)?|sus(?:2|4|9)?|add(?:2|4|6|9|11|13)?|' +
+      'no(?:3|5|7|9)?|alt|º|°|o7|ø7|Ø7|ø|Ø|\\+|Δ(?:7|9|11|13)?|7M|M7|m7b5|h7|h' +
+    ')';
+
+    var parenteses = '(?:\\([^\\n)]*\\)|\\([^\\n)]*$)';
+    var alteracao = '(?:' +
+      parenteses +
+      '|(?:b5|#5|b9|#9|#11|b13|5-|5\\+|9-|9\\+|11-|11\\+|13-|13\\+|#4|b6|#6|6\\/9|7\\/9|7\\/11|7\\(4\\/9\\)|alt)' +
+    ')';
+
+    var baixoAlvo = '(?:' + notaSolfejo + '|' + notaInglesa + '|' + notaAlema + '|' + notaRomana + '|' + notaNashville + ')' + acidente + '(?:' + parenteses + ')?';
+    var baixo = '(?:\\/' + baixoAlvo + '|\\/\\d{1,2})?';
+    var poliacorde = '(?:\\|(?:[A-G]|' + notaSolfejo + ')' + acidente + '(?:' + qualidade + ')?' + '(?:' + alteracao + ')*)?';
+
+    var cifraRe = new RegExp(
       '^(?:' +
         notaBase + acidente +
         '(?:' + qualidade + ')?' +
-        '(?:' + extensao + ')?' +
-        '(?:' + grupoAlteracao + ')*' +
+        '(?:13|11|9|7|6|5|4|2)?' +
+        '(?:' + alteracao + ')*' +
         baixo +
+        poliacorde +
       '|' +
-        '(?:7M|M7|m7b5|m7\\(b5\\)|m7\\(b5|ø7|Ø7|dim7|sus2|sus4|add9|add11|add13|6\\/9|7\\/9|7\\/11|b5|#5|b9|#9|#11|b13|5-|5\\+|9\\+|9-|alt)' +
-      ')$'
-    );
-
-    var cifraCaseInsensitiveRe = new RegExp(
-      '^(?:' +
-        notaBase + acidente +
-        '(?:maj|min|sus(?:2|4)?|add(?:9|11|13)?|alt|dim|aug)' +
-        '(?:' + extensao + ')?' +
-        '(?:' + grupoAlteracao + ')*' +
-        baixo +
+        '(?:7M|M7|m7b5|m7\\(b5\\)|m7\\(b5|ø7|Ø7|dim7|sus2|sus4|add9|add11|add13|6\\/9|7\\/9|7\\/11|b5|#5|b9|#9|#11|b13|5-|5\\+|9-|9\\+|alt)' +
       ')$',
       'i'
     );
 
-    var acordesSimplesLetras = /^(?:A|B|C|D|E|F|G|H|Am|Bm|Cm|Dm|Em|Fm|Gm|Hm)$/i;
-    var palavrasComunsPt = /^(?:A|E|O|AS|OS|UM|UMA|NO|NA|DO|DA|DE|EM|POR|COM|SEM|QUE|SE|SO|SÓ|AI|AÍ|LA|LÁ|SI|MI|FA|FÁ|SOL|DÓ|RE|RÉ|OH|AH|UH)$/i;
+    var acordesSimples = /^(?:A|B|C|D|E|F|G|H|Am|Bm|Cm|Dm|Em|Fm|Gm|Hm|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá)$/i;
+    var palavrasComunsPt = /^(?:A|E|O|AS|OS|UM|UMA|NO|NA|DO|DA|DE|EM|POR|COM|SEM|QUE|SE|SO|SÓ|AI|AÍ|LA|LÁ|SI|MI|FA|FÁ|SOL|DÓ|RE|RÉ|OH|AH|UH|EU|TU|ELE|ELA|NOS|NÓS|VOS|VÓS|MAS|OU|JA|JÁ|SOU|FOI|VAI|VEM)$/i;
     var marcadoresSecao = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|pré-?refrão|bis|x\d+):?$/i;
 
     function limparBordas(token) {
@@ -1083,12 +1084,12 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     }
 
     function ehComplexaOuAlterada(limpo) {
-      return /[#b♯♭𝄪𝄫0-9/()°º+øØΔ]|maj|min|dim|aug|sus|add|alt/i.test(limpo);
+      return /[#b♯♭𝄪𝄫0-9/()°º+øØΔ|]|maj|min|dim|aug|sus|add|alt/i.test(limpo);
     }
 
     function ehCifraValida(token, contextoLinhaCifra) {
       var limpo = limparBordas(token);
-      if (!limpo || limpo.length > 32) return false;
+      if (!limpo || limpo.length > 40) return false;
       if (marcadoresSecao.test(limpo)) return false;
 
       if (palavrasComunsPt.test(limpo) && !/[#b♯♭0-9/()°º+øØΔ]/.test(limpo) && !contextoLinhaCifra) {
@@ -1096,21 +1097,19 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       }
 
       if (ehComplexaOuAlterada(limpo)) {
-        if (cifraCompletaRe.test(limpo) || cifraCaseInsensitiveRe.test(limpo)) {
-          return true;
-        }
-        // Aceita variações com parênteses abertos/incompletos, vírgulas, espaços internos em grupos ou baixos compostos
-        var semParenteses = limpo.replace(/[()]/g, '');
-        if (/^(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá)[#b♯♭]?(?:maj|min|m|dim|aug|sus|add|alt)?[0-9#b♯♭,+/+-]*(?:\/(?:[A-G]|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá)[#b♯♭]?|[0-9]{1,2})?$/i.test(semParenteses)) {
+        if (cifraRe.test(limpo)) return true;
+        // Fallback ultra-abrangente para variações exóticas (ex: C7(b5,#9)(b13)/G#, m7(b5,9)/Bb)
+        var semParens = limpo.replace(/[()]/g, '');
+        if (/^(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?(?:maj|min|m|dim|aug|sus|add|alt|ø|Ø|°|º|\+|Δ)?[0-9#b♯♭,+/+-]*(?:\/(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?|[0-9]{1,2})?$/i.test(semParens)) {
           return true;
         }
       }
 
-      if (contextoLinhaCifra && acordesSimplesLetras.test(limpo)) {
+      if (contextoLinhaCifra && acordesSimples.test(limpo)) {
         return true;
       }
 
-      return cifraCompletaRe.test(limpo) && contextoLinhaCifra;
+      return cifraRe.test(limpo) && contextoLinhaCifra;
     }
 
     var texto = String(txt || '').replace(/\[([^\]]+)\]/g, function (_, acorde) {
@@ -1121,7 +1120,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       if (bloco.indexOf('<span class="cifra">') === 0) return bloco;
 
       return bloco.split('\n').map(function (linha) {
-        // Preserva grupos entre parênteses que contenham cifras/alterações (incluindo parênteses sem fechamento)
+        // Agrupa tokens preservando espaços, barras de compasso e traços, sem quebrar parênteses de cifras
         var partes = linha.split(/(\s+|\|+|-+|–+|—+|x\d+)/);
         var tokensSignificativos = partes.filter(function (p) {
           var limpo = limparBordas(p);
@@ -1146,9 +1145,9 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
         var proporcao = qtdCifras / tokensSignificativos.length;
         var linhaDeCifras =
           (qtdCifras === tokensSignificativos.length) ||
-          (tokensSignificativos.length >= 2 && proporcao >= 0.45) ||
-          (temMarcador && qtdCifras >= 1 && proporcao >= 0.3) ||
-          (temComplexa && qtdCifras >= 1 && tokensSignificativos.length <= 4);
+          (tokensSignificativos.length >= 2 && proporcao >= 0.4) ||
+          (temMarcador && qtdCifras >= 1 && proporcao >= 0.25) ||
+          (temComplexa && qtdCifras >= 1 && tokensSignificativos.length <= 5);
 
         return partes.map(function (parte) {
           if (!parte) return '';
