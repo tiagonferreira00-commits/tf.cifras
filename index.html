@@ -1001,7 +1001,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       }
 
       function ehAcorde(core) {
-        if (!core || core.length > 64) return false;
+        if (!core || core.length > 120) return false;
         if (/^[|\-–—]+$/.test(core) || /^x\d+$/i.test(core)) return false;
         if (secaoRe.test(core)) return false;
         return chordRe.test(core);
@@ -1047,6 +1047,20 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
           while (j < meta.length && meta[j].tipo === 'vazia') j++;
           if (j < meta.length && meta[j].tipo === 'letra' && meta[j].acordes === 0) {
             meta[i].tipo = 'cifra';
+          }
+        }
+      }
+
+      // Se uma linha de cifra muito longa quebrou e ficou abaixo da letra (ex.: linha seguinte tem acordes e a anterior é letra),
+      // promove a linha de baixo quando ela tiver alta densidade de acordes e não parecer frase comum.
+      for (var k = 1; k < meta.length; k++) {
+        if (meta[k].tipo === 'letra' && meta[k].sig > 0 && meta[k].acordes >= 2) {
+          var propK = meta[k].acordes / meta[k].sig;
+          var prevIdx = k - 1;
+          while (prevIdx >= 0 && meta[prevIdx].tipo === 'vazia') prevIdx--;
+          var prevEhLetra = (prevIdx >= 0 && meta[prevIdx].tipo === 'letra' && meta[prevIdx].acordes === 0);
+          if (prevEhLetra && propK >= 0.75) {
+            meta[k].tipo = 'cifra';
           }
         }
       }
