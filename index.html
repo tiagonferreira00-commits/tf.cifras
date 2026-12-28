@@ -184,19 +184,14 @@
       font-size: 0.84rem;
       transition: opacity 0.2s ease, color 0.2s ease;
     }
-    .splash-handle-row:hover {
-      color: var(--chord-color);
-    }
+    .splash-handle-row:hover { color: var(--chord-color); }
     .splash-handle-net {
       font-size: 0.72rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ui-muted-color);
     }
-    .splash-handle-value {
-      font-weight: 500;
-      letter-spacing: 0.02em;
-    }
+    .splash-handle-value { font-weight: 500; letter-spacing: 0.02em; }
     @keyframes splashLogoIn {
       0% { opacity: 0; transform: translateY(16px) scale(0.94); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -315,73 +310,31 @@
       align-items: flex-end;
       gap: 10px;
     }
-    @media (max-width: 650px) {
-      .fab-container { right: 22px; bottom: 22px; }
-    }
+    @media (max-width: 650px) { .fab-container { right: 22px; bottom: 22px; } }
     .fab-menu {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      opacity: 0;
-      transform: translateY(12px) scale(0.92);
-      pointer-events: none;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+      opacity: 0; transform: translateY(12px) scale(0.92); pointer-events: none;
       transform-origin: bottom right;
       transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .fab-container.open .fab-menu {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
+    .fab-container.open .fab-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
     .fab-option {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(16, 17, 25, 0.94);
-      backdrop-filter: blur(16px);
-      color: var(--ui-text-color);
-      border: 1px solid var(--accent-line);
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+      background: rgba(16, 17, 25, 0.94); backdrop-filter: blur(16px); color: var(--ui-text-color);
+      border: 1px solid var(--accent-line); font-size: 0.9rem; font-weight: 500; cursor: pointer;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
-    .fab-option:hover {
-      background: var(--glass-surface-hover);
-      border-color: var(--arrow-color);
-      transform: translateX(-3px);
-    }
+    .fab-option:hover { background: var(--glass-surface-hover); border-color: var(--arrow-color); transform: translateX(-3px); }
     .fab-main {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(18, 19, 28, 0.94);
-      backdrop-filter: blur(16px);
-      color: var(--arrow-color);
-      border: 1px solid var(--accent-line);
-      font-size: 1.7rem;
-      font-weight: 400;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      width: 56px; height: 56px; border-radius: 50%; background: rgba(18, 19, 28, 0.94);
+      backdrop-filter: blur(16px); color: var(--arrow-color); border: 1px solid var(--accent-line);
+      font-size: 1.7rem; font-weight: 400; line-height: 1; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease;
     }
-    .fab-main:hover {
-      background: var(--glass-surface-hover);
-      border-color: var(--arrow-color);
-    }
-    .fab-container.open .fab-main {
-      transform: rotate(45deg);
-      background: var(--glass-surface-hover);
-      border-color: var(--arrow-color);
-    }
+    .fab-main:hover { background: var(--glass-surface-hover); border-color: var(--arrow-color); }
+    .fab-container.open .fab-main { transform: rotate(45deg); background: var(--glass-surface-hover); border-color: var(--arrow-color); }
 
     .folder-card, .song-item {
       background: var(--glass-surface); border: 1px solid var(--glass-line); border-radius: 16px;
@@ -427,21 +380,9 @@
       width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--glass-line);
       background: rgba(18, 19, 28, 0.96); color: #ffffff; font-size: 0.95rem;
     }
-    .modal select {
-      color-scheme: dark;
-      cursor: pointer;
-    }
-    .modal select option,
-    .modal select optgroup {
-      background-color: #12131c;
-      color: #ffffff;
-    }
-    .modal select option:checked,
-    .modal select option:hover,
-    .modal select option:focus {
-      background-color: #2b2f40;
-      color: #ffffff;
-    }
+    .modal select { color-scheme: dark; cursor: pointer; }
+    .modal select option, .modal select optgroup { background-color: #12131c; color: #ffffff; }
+    .modal select option:checked, .modal select option:hover, .modal select option:focus { background-color: #2b2f40; color: #ffffff; }
     .modal textarea { min-height: 150px; font-family: var(--song-font); resize: vertical; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
     .color-palette, .font-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -522,9 +463,7 @@
       <button id="tab-pastas" class="tab-btn active" type="button">Pastas</button>
       <button id="tab-recentes" class="tab-btn" type="button">Recentes</button>
     </div>
-    <div id="panel-pastas" class="scroll-area">
-      <div id="folders-list"></div>
-    </div>
+    <div id="panel-pastas" class="scroll-area"><div id="folders-list"></div></div>
     <div id="panel-recentes" class="scroll-area" style="display:none">
       <div class="section-actions"><button id="btn-limpar-recentes" class="icon-btn danger" type="button">Limpar Recentes</button></div>
       <div id="recents-list"></div>
@@ -648,7 +587,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 </div>
 
 <script>
-  var STORAGE_KEY = 'biblioteca_cifras_missa_v14';
+  var STORAGE_KEY = 'biblioteca_cifras_missa_v16';
 
   var CORES_LETRA = [
     { id: 'branco', nome: 'Branco', hex: '#ffffff' },
@@ -668,42 +607,12 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   ];
 
   var FUNDOS = [
-    {
-      id: 'cristal', nome: 'Bem translúcido', hex: '#ffffff',
-      base: '#060609',
-      glow1: 'rgba(255, 255, 255, 0.10)', glow2: 'rgba(255, 255, 255, 0.05)', glow3: 'rgba(255, 255, 255, 0.07)',
-      surface: 'rgba(255, 255, 255, 0.03)', hover: 'rgba(255, 255, 255, 0.08)'
-    },
-    {
-      id: 'branco', nome: 'Branco névoa', hex: '#f8fafc',
-      base: '#0a0c10',
-      glow1: 'rgba(248, 250, 252, 0.18)', glow2: 'rgba(226, 232, 240, 0.12)', glow3: 'rgba(248, 250, 252, 0.14)',
-      surface: 'rgba(255, 255, 255, 0.09)', hover: 'rgba(255, 255, 255, 0.17)'
-    },
-    {
-      id: 'ambar', nome: 'Âmbar suave', hex: '#ff8c00',
-      base: '#0d0702',
-      glow1: 'rgba(255, 140, 0, 0.24)', glow2: 'rgba(255, 168, 52, 0.14)', glow3: 'rgba(234, 88, 12, 0.18)',
-      surface: 'rgba(255, 140, 0, 0.08)', hover: 'rgba(255, 140, 0, 0.16)'
-    },
-    {
-      id: 'safira', nome: 'Safira', hex: '#60a5fa',
-      base: '#030812',
-      glow1: 'rgba(59, 130, 246, 0.24)', glow2: 'rgba(96, 165, 250, 0.14)', glow3: 'rgba(37, 99, 235, 0.18)',
-      surface: 'rgba(59, 130, 246, 0.09)', hover: 'rgba(59, 130, 246, 0.18)'
-    },
-    {
-      id: 'esmeralda', nome: 'Esmeralda', hex: '#34d399',
-      base: '#030d09',
-      glow1: 'rgba(16, 185, 129, 0.23)', glow2: 'rgba(52, 211, 153, 0.14)', glow3: 'rgba(5, 150, 105, 0.18)',
-      surface: 'rgba(16, 185, 129, 0.09)', hover: 'rgba(16, 185, 129, 0.18)'
-    },
-    {
-      id: 'ametista', nome: 'Ametista', hex: '#c084fc',
-      base: '#090410',
-      glow1: 'rgba(168, 85, 247, 0.24)', glow2: 'rgba(192, 132, 252, 0.14)', glow3: 'rgba(126, 34, 206, 0.18)',
-      surface: 'rgba(168, 85, 247, 0.09)', hover: 'rgba(168, 85, 247, 0.18)'
-    }
+    { id: 'cristal', nome: 'Bem translúcido', hex: '#ffffff', base: '#060609', glow1: 'rgba(255, 255, 255, 0.10)', glow2: 'rgba(255, 255, 255, 0.05)', glow3: 'rgba(255, 255, 255, 0.07)', surface: 'rgba(255, 255, 255, 0.03)', hover: 'rgba(255, 255, 255, 0.08)' },
+    { id: 'branco', nome: 'Branco névoa', hex: '#f8fafc', base: '#0a0c10', glow1: 'rgba(248, 250, 252, 0.18)', glow2: 'rgba(226, 232, 240, 0.12)', glow3: 'rgba(248, 250, 252, 0.14)', surface: 'rgba(255, 255, 255, 0.09)', hover: 'rgba(255, 255, 255, 0.17)' },
+    { id: 'ambar', nome: 'Âmbar suave', hex: '#ff8c00', base: '#0d0702', glow1: 'rgba(255, 140, 0, 0.24)', glow2: 'rgba(255, 168, 52, 0.14)', glow3: 'rgba(234, 88, 12, 0.18)', surface: 'rgba(255, 140, 0, 0.08)', hover: 'rgba(255, 140, 0, 0.16)' },
+    { id: 'safira', nome: 'Safira', hex: '#60a5fa', base: '#030812', glow1: 'rgba(59, 130, 246, 0.24)', glow2: 'rgba(96, 165, 250, 0.14)', glow3: 'rgba(37, 99, 235, 0.18)', surface: 'rgba(59, 130, 246, 0.09)', hover: 'rgba(59, 130, 246, 0.18)' },
+    { id: 'esmeralda', nome: 'Esmeralda', hex: '#34d399', base: '#030d09', glow1: 'rgba(16, 185, 129, 0.23)', glow2: 'rgba(52, 211, 153, 0.14)', glow3: 'rgba(5, 150, 105, 0.18)', surface: 'rgba(16, 185, 129, 0.09)', hover: 'rgba(16, 185, 129, 0.18)' },
+    { id: 'ametista', nome: 'Ametista', hex: '#c084fc', base: '#090410', glow1: 'rgba(168, 85, 247, 0.24)', glow2: 'rgba(192, 132, 252, 0.14)', glow3: 'rgba(126, 34, 206, 0.18)', surface: 'rgba(168, 85, 247, 0.09)', hover: 'rgba(168, 85, 247, 0.18)' }
   ];
 
   var CONTORNOS = [
@@ -919,13 +828,9 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   function atualizarFabContexto(telaId) {
     var btnSub = document.getElementById('fab-nova-subpasta');
     if (!btnSub) return;
-    if (telaId !== 'view-folder' || !pastaAtualId) {
-      btnSub.style.display = 'none';
-      return;
-    }
+    if (telaId !== 'view-folder' || !pastaAtualId) { btnSub.style.display = 'none'; return; }
     var pastaAtual = db.pastas.find(function (p) { return p.id === pastaAtualId; });
-    var podeCriarSubpasta = Boolean(pastaAtual && !pastaAtual.parentId);
-    btnSub.style.display = podeCriarSubpasta ? 'inline-flex' : 'none';
+    btnSub.style.display = (pastaAtual && !pastaAtual.parentId) ? 'inline-flex' : 'none';
   }
 
   function fecharFab() {
@@ -1037,139 +942,144 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   }
 
   function formatarCifra(txt) {
-    var notaInglesa = '(?:[A-G]|H)';
-    var notaSolfejo = '(?:Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)';
-    var notaAlema = '(?:Ges|Des|As|Es|Hes|B|H)';
-    var notaRomana = '(?:b|#)?(?:VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)';
-    var notaNashville = '(?:b|#)?[1-7]';
-    var notaBase = '(?:' + notaSolfejo + '|' + notaInglesa + '|' + notaAlema + '|' + notaRomana + '|' + notaNashville + ')';
-
+    var notaBase = '(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si|(?:b|#)?(?:VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)|(?:b|#)?[1-7])';
     var acidente = '(?:𝄪|𝄫|##|bb|♯|♭|#|b|x)?';
-    var qualidade = '(?:' +
-      'maj(?:7|9|11|13)?|M(?:7|9|11|13)?|min(?:7|9|11|13)?|m(?:7|9|11|13)?|' +
-      'dim(?:7)?|aug(?:7)?|sus(?:2|4|9)?|add(?:2|4|6|9|11|13)?|' +
-      'no(?:3|5|7|9)?|alt|º|°|o7|ø7|Ø7|ø|Ø|\\+|Δ(?:7|9|11|13)?|7M|M7|m7b5|h7|h' +
-    ')';
+    var qualidade = '(?:maj|M|min|m|dim|aug|sus|add|no|alt|º|°|o|ø|Ø|\\+|Δ|7M|M7|m7b5|h7|h)?';
+    var extensao = '(?:13|11|9|7|6|5|4|2)?';
+    var sufixoParen = '(?:\\([^\\n)]*\\)|\\([^\\n)]*$)?';
+    var alteracao = '(?:[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\\/9|7\\/9|7\\/11)';
+    var baixo = '(?:\\/' + notaBase + acidente + sufixoParen + '|\\/\\d{1,2})?';
+    var poliacorde = '(?:\\|(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)' + acidente + '(?:' + qualidade + ')?' + '(?:' + sufixoParen + '|' + alteracao + ')*)?';
 
-    var parenteses = '(?:\\([^\\n)]*\\)|\\([^\\n)]*$)';
-    var alteracao = '(?:' +
-      parenteses +
-      '|(?:b5|#5|b9|#9|#11|b13|5-|5\\+|9-|9\\+|11-|11\\+|13-|13\\+|#4|b6|#6|6\\/9|7\\/9|7\\/11|7\\(4\\/9\\)|alt)' +
-    ')';
-
-    var baixoAlvo = '(?:' + notaSolfejo + '|' + notaInglesa + '|' + notaAlema + '|' + notaRomana + '|' + notaNashville + ')' + acidente + '(?:' + parenteses + ')?';
-    var baixo = '(?:\\/' + baixoAlvo + '|\\/\\d{1,2})?';
-    var poliacorde = '(?:\\|(?:[A-G]|' + notaSolfejo + ')' + acidente + '(?:' + qualidade + ')?' + '(?:' + alteracao + ')*)?';
-
-    var cifraRe = new RegExp(
+    var cifraTokenRe = new RegExp(
       '^(?:' +
-        notaBase + acidente +
-        '(?:' + qualidade + ')?' +
-        '(?:13|11|9|7|6|5|4|2)?' +
-        '(?:' + alteracao + ')*' +
+        notaBase + acidente + qualidade + extensao +
+        '(?:' + sufixoParen + '|' + alteracao + ')*' +
         baixo +
         poliacorde +
       '|' +
-        '(?:7M|M7|m7b5|m7\\(b5\\)|m7\\(b5|ø7|Ø7|dim7|sus2|sus4|add9|add11|add13|6\\/9|7\\/9|7\\/11|b5|#5|b9|#9|#11|b13|5-|5\\+|9-|9\\+|alt)' +
+        '(?:7M|M7|m7b5|ø7|Ø7|dim7|sus2|sus4|add9|add11|add13|6\\/9|7\\/9|7\\/11|b5|#5|b9|#9|#11|b13|5-|5\\+|9-|9\\+|alt)' +
       ')$',
       'i'
     );
 
     var acordesSimples = /^(?:A|B|C|D|E|F|G|H|Am|Bm|Cm|Dm|Em|Fm|Gm|Hm|Do|Re|Mi|Fa|Sol|La|Si|Dó|Ré|Fá|Lá)$/i;
-    var palavrasComunsPt = /^(?:A|E|O|AS|OS|UM|UMA|NO|NA|DO|DA|DE|EM|POR|COM|SEM|QUE|SE|SO|SÓ|AI|AÍ|LA|LÁ|SI|MI|FA|FÁ|SOL|DÓ|RE|RÉ|OH|AH|UH|EU|TU|ELE|ELA|NOS|NÓS|VOS|VÓS|MAS|OU|JA|JÁ|SOU|FOI|VAI|VEM)$/i;
+    var palavrasComunsPt = /^(?:A|E|O|AS|OS|UM|UMA|NO|NA|DO|DA|DE|EM|POR|COM|SEM|QUE|SE|SO|SÓ|AI|AÍ|LA|LÁ|SI|MI|FA|FÁ|SOL|DÓ|RE|RÉ|OH|AH|UH|EU|TU|ELE|ELA|NOS|NÓS|VOS|VÓS|MAS|OU|JA|JÁ|SOU|FOI|VAI|VEM|PRA|PARA|COMIGO|CONTIGO|MAR|PAI|MAE|MÃE|LUZ|PAZ|FE|FÉ|CEU|CÉU|REI|DOM|TOM)$/i;
     var marcadoresSecao = /^(?:intro|refr[aã]o|verso|estrofe|ponte|solo|final|coda|coro|parte|tag|interl[uú]dio|pre-?refr[aã]o|pré-?refrão|bis|x\d+):?$/i;
 
     function limparBordas(token) {
       return String(token || '').replace(/^[\s\[{<|]+|[>\]}|,;!?]+$/g, '');
     }
 
-    function ehComplexaOuAlterada(limpo) {
-      return /[#b♯♭𝄪𝄫0-9/()°º+øØΔ|]|maj|min|dim|aug|sus|add|alt/i.test(limpo);
+    function ehFallbackExotico(limpo) {
+      var semParens = limpo.replace(/[()]/g, '');
+      return /^(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?(?:maj|min|m|dim|aug|sus|add|alt|ø|Ø|°|º|\+|Δ)?[0-9#b♯♭,+/-]*(?:\/(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?|[0-9]{1,2})?$/i.test(semParens);
+    }
+
+    function ehCifraInequivoca(limpo) {
+      if (!limpo || palavrasComunsPt.test(limpo)) return false;
+      if (/[#b♯♭𝄪𝄫/()°º+øØΔ|]|maj|min|dim|aug|sus|add|alt/i.test(limpo)) {
+        return cifraTokenRe.test(limpo) || ehFallbackExotico(limpo);
+      }
+      return false;
+    }
+
+    function tokenizarLinha(linha) {
+      var tokens = [];
+      var i = 0;
+      var n = linha.length;
+      var atual = '';
+      var profundidadeParen = 0;
+
+      function flush() {
+        if (atual) { tokens.push(atual); atual = ''; }
+      }
+
+      while (i < n) {
+        var ch = linha[i];
+        if (ch === '(') { profundidadeParen++; atual += ch; i++; continue; }
+        if (ch === ')') { if (profundidadeParen > 0) profundidadeParen--; atual += ch; i++; continue; }
+        if (profundidadeParen === 0 && (/\s/.test(ch) || ch === '|')) {
+          flush();
+          var sep = ch;
+          i++;
+          while (i < n && (/\s/.test(linha[i]) || linha[i] === '|') && linha[i] === ch) {
+            sep += linha[i];
+            i++;
+          }
+          tokens.push(sep);
+          continue;
+        }
+        atual += ch;
+        i++;
+      }
+      flush();
+      return tokens;
     }
 
     function ehCifraValida(token, contextoLinhaCifra) {
       var limpo = limparBordas(token);
-      if (!limpo || limpo.length > 48) return false;
+      if (!limpo || limpo.length > 56) return false;
       if (marcadoresSecao.test(limpo)) return false;
+      if (ehCifraInequivoca(limpo)) return true;
+      if (palavrasComunsPt.test(limpo) && !/[#b♯♭0-9/()°º+øØΔ]/.test(limpo) && !contextoLinhaCifra) return false;
+      if (contextoLinhaCifra && acordesSimples.test(limpo)) return true;
+      return cifraTokenRe.test(limpo) && contextoLinhaCifra;
+    }
 
-      if (palavrasComunsPt.test(limpo) && !/[#b♯♭0-9/()°º+øØΔ]/.test(limpo) && !contextoLinhaCifra) {
-        return false;
-      }
-
-      if (ehComplexaOuAlterada(limpo)) {
-        if (cifraRe.test(limpo)) return true;
-        var semParens = limpo.replace(/[()]/g, '');
-        if (/^(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?(?:maj|min|m|dim|aug|sus|add|alt|ø|Ø|°|º|\+|Δ)?[0-9#b♯♭,+/+-]*(?:\/(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)[#b♯♭𝄪𝄫]?|[0-9]{1,2})?$/i.test(semParens)) {
-          return true;
+    function destacarSegmento(seg, contextoLinha) {
+      if (seg.indexOf('-') !== -1 && !/\([^)]*-/.test(seg)) {
+        var pedacos = seg.split(/(-+)/);
+        var todosAcordes = pedacos.filter(function (p) { return p && !/^-+$/.test(p); });
+        if (todosAcordes.length >= 2 && todosAcordes.every(function (p) { return ehCifraValida(p, true); })) {
+          return pedacos.map(function (p) {
+            if (!p) return '';
+            if (/^-+$/.test(p)) return esc(p);
+            return '<span class="cifra">' + esc(p) + '</span>';
+          }).join('');
         }
       }
 
-      if (contextoLinhaCifra && acordesSimples.test(limpo)) {
-        return true;
-      }
+      var limpo = limparBordas(seg);
+      if (!limpo || /^[|\-–—]+$/.test(limpo) || /^x\d+$/i.test(limpo)) return esc(seg);
+      if (!ehCifraValida(limpo, contextoLinha)) return esc(seg);
 
-      return cifraRe.test(limpo) && contextoLinhaCifra;
+      var idx = seg.indexOf(limpo);
+      if (idx === -1) return '<span class="cifra">' + esc(seg) + '</span>';
+      return esc(seg.slice(0, idx)) + '<span class="cifra">' + esc(limpo) + '</span>' + esc(seg.slice(idx + limpo.length));
     }
 
-    var texto = String(txt || '').replace(/\[([^\]]+)\]/g, function (_, acorde) {
-      return '<span class="cifra">' + esc(acorde) + '</span>';
-    });
+    return String(txt || '').split('\n').map(function (linha) {
+      var partes = tokenizarLinha(linha);
+      var significativos = partes.filter(function (p) {
+        var limpo = limparBordas(p);
+        return limpo && !/^[|\-–—]+$/.test(limpo) && !/^x\d+$/i.test(limpo);
+      });
+      if (!significativos.length) return esc(linha);
 
-    return texto.split(/(<span class="cifra">[\s\S]*?<\/span>)/g).map(function (bloco) {
-      if (bloco.indexOf('<span class="cifra">') === 0) return bloco;
+      var qtdCifras = 0, temInequivoca = false, temMarcador = false;
+      significativos.forEach(function (t) {
+        var limpo = limparBordas(t);
+        if (marcadoresSecao.test(limpo)) { temMarcador = true; return; }
+        if (ehCifraValida(limpo, true)) {
+          qtdCifras++;
+          if (ehCifraInequivoca(limpo)) temInequivoca = true;
+        }
+      });
 
-      return bloco.split('\n').map(function (linha) {
-        // Não quebra dentro de parênteses (...) nem em alterações como 9- / 5- / b5-
-        var partes = linha.split(/(\s+|\|+|-+|–+|—+|x\d+)(?![^()]*\))/);
-        var tokensSignificativos = partes.filter(function (p) {
-          var limpo = limparBordas(p);
-          return limpo && !/^[|\-–—]+$/.test(limpo) && !/^x\d+$/i.test(limpo);
-        });
+      var proporcao = qtdCifras / significativos.length;
+      var linhaDeCifras =
+        (qtdCifras === significativos.length) ||
+        (significativos.length >= 2 && proporcao >= 0.35) ||
+        (temMarcador && qtdCifras >= 1 && proporcao >= 0.2) ||
+        (temInequivoca && qtdCifras >= 1 && significativos.length <= 7);
 
-        if (!tokensSignificativos.length) return esc(linha);
-
-        var qtdCifras = 0;
-        var temComplexa = false;
-        var temMarcador = false;
-
-        tokensSignificativos.forEach(function (t) {
-          var limpo = limparBordas(t);
-          if (marcadoresSecao.test(limpo)) { temMarcador = true; return; }
-          if (ehCifraValida(limpo, true)) {
-            qtdCifras++;
-            if (ehComplexaOuAlterada(limpo)) temComplexa = true;
-          }
-        });
-
-        var proporcao = qtdCifras / tokensSignificativos.length;
-        var linhaDeCifras =
-          (qtdCifras === tokensSignificativos.length) ||
-          (tokensSignificativos.length >= 2 && proporcao >= 0.4) ||
-          (temMarcador && qtdCifras >= 1 && proporcao >= 0.25) ||
-          (temComplexa && qtdCifras >= 1 && tokensSignificativos.length <= 5);
-
-        return partes.map(function (parte) {
-          if (!parte) return '';
-          if (!parte.trim()) return esc(parte);
-
-          var limpo = limparBordas(parte);
-          if (!limpo || /^[|\-–—]+$/.test(limpo) || /^x\d+$/i.test(limpo)) {
-            return esc(parte);
-          }
-
-          var reconhecer = ehCifraValida(limpo, linhaDeCifras);
-          if (!reconhecer) return esc(parte);
-
-          var idx = parte.indexOf(limpo);
-          if (idx === -1) return '<span class="cifra">' + esc(parte) + '</span>';
-          return (
-            esc(parte.slice(0, idx)) +
-            '<span class="cifra">' + esc(limpo) + '</span>' +
-            esc(parte.slice(idx + limpo.length))
-          );
-        }).join('');
-      }).join('\n');
-    }).join('');
+      return partes.map(function (parte) {
+        if (!parte) return '';
+        if (!parte.trim() || /^[|]+$/.test(parte)) return esc(parte);
+        return destacarSegmento(parte, linhaDeCifras);
+      }).join('');
+    }).join('\n');
   }
 
   function abrirPlayer(id) {
@@ -1188,14 +1098,11 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   }
 
   function coletarDescendentes(pastaId) {
-    var bloqueados = {};
-    var fila = [pastaId];
+    var bloqueados = {}, fila = [pastaId];
     while (fila.length) {
       var atual = fila.shift();
       bloqueados[atual] = true;
-      db.pastas.forEach(function (p) {
-        if (p.parentId === atual && !bloqueados[p.id]) fila.push(p.id);
-      });
+      db.pastas.forEach(function (p) { if (p.parentId === atual && !bloqueados[p.id]) fila.push(p.id); });
     }
     return bloqueados;
   }
@@ -1204,17 +1111,11 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     var s = document.getElementById(id); s.innerHTML = '';
     if (raiz) { var o = document.createElement('option'); o.value = ''; o.textContent = 'Raiz'; s.appendChild(o); }
     var bloqueados = excluirId ? coletarDescendentes(excluirId) : {};
-
     function adicionarNivel(parentId, nivel) {
-      var filhos = db.pastas.filter(function (p) { return (p.parentId || null) === parentId; });
-      filhos.forEach(function (p) {
+      db.pastas.filter(function (p) { return (p.parentId || null) === parentId; }).forEach(function (p) {
         if (bloqueados[p.id]) return;
-        var prefixo = nivel === 0
-          ? ''
-          : '\u00A0\u00A0'.repeat(nivel - 1) + '↳ ';
-        var o = document.createElement('option');
-        o.value = p.id;
-        o.textContent = prefixo + p.nome;
+        var prefixo = nivel === 0 ? '' : '\u00A0\u00A0'.repeat(nivel - 1) + '↳ ';
+        var o = document.createElement('option'); o.value = p.id; o.textContent = prefixo + p.nome;
         if (p.id === sel) o.selected = true;
         s.appendChild(o);
         adicionarNivel(p.id, nivel + 1);
@@ -1271,35 +1172,21 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       var valor = Math.round(eased * 100);
       if (fill) fill.style.width = valor + '%';
       if (pct) pct.textContent = valor + '%';
-      if (ratio < 1) {
-        splashRafId = requestAnimationFrame(tick);
-      } else {
-        fecharSplash();
-      }
+      if (ratio < 1) splashRafId = requestAnimationFrame(tick);
+      else fecharSplash();
     }
     splashRafId = requestAnimationFrame(tick);
   }
 
   document.getElementById('splash-screen').onclick = fecharSplash;
-  document.querySelectorAll('[data-splash-link]').forEach(function (a) {
-    a.onclick = function (e) { e.stopPropagation(); };
-  });
+  document.querySelectorAll('[data-splash-link]').forEach(function (a) { a.onclick = function (e) { e.stopPropagation(); }; });
   document.getElementById('brand-title').onclick = animarMarca;
 
   document.getElementById('fab-main').onclick = function (e) { e.stopPropagation(); alternarFab(); };
   document.getElementById('fab-container').onclick = function (e) { e.stopPropagation(); };
-  document.getElementById('fab-nova-pasta').onclick = function () {
-    fecharFab();
-    abrirModalPasta('pasta', '', 'Criar Nova Pasta');
-  };
-  document.getElementById('fab-nova-subpasta').onclick = function () {
-    fecharFab();
-    abrirModalPasta('subpasta', pastaAtualId || '', 'Criar Subpasta');
-  };
-  document.getElementById('fab-nova-cifra').onclick = function () {
-    fecharFab();
-    abrirNovaMusica();
-  };
+  document.getElementById('fab-nova-pasta').onclick = function () { fecharFab(); abrirModalPasta('pasta', '', 'Criar Nova Pasta'); };
+  document.getElementById('fab-nova-subpasta').onclick = function () { fecharFab(); abrirModalPasta('subpasta', pastaAtualId || '', 'Criar Subpasta'); };
+  document.getElementById('fab-nova-cifra').onclick = function () { fecharFab(); abrirNovaMusica(); };
 
   document.getElementById('btn-configuracoes').onclick = function (e) { e.stopPropagation(); fecharMenus(); document.getElementById('settings-menu').classList.toggle('open'); };
   document.getElementById('btn-acoes-pasta').onclick = function (e) { e.stopPropagation(); fecharMenus(); document.getElementById('folder-menu').classList.toggle('open'); };
@@ -1329,11 +1216,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
       titulo: 'Limpar recentes?',
       mensagem: 'Tem certeza que deseja limpar todo o histórico de músicas visitadas recentemente?',
       textoBotao: 'Limpar',
-      onConfirm: function () {
-        db.recentes = [];
-        salvarDados();
-        renderizarRecentes();
-      }
+      onConfirm: function () { db.recentes = []; salvarDados(); renderizarRecentes(); }
     });
   };
 
@@ -1368,11 +1251,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     if (!t || !pid) return;
     if (musicaEditandoId) {
       var m = db.musicas.find(function (x) { return x.id === musicaEditandoId; });
-      if (m) {
-        m.titulo = t;
-        m.pastaId = pid;
-        m.conteudo = conteudo;
-      }
+      if (m) { m.titulo = t; m.pastaId = pid; m.conteudo = conteudo; }
     } else {
       db.musicas.push({ id: 'm_' + Date.now(), pastaId: pid, titulo: t, conteudo: conteudo });
     }
@@ -1381,7 +1260,12 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   document.getElementById('btn-cancelar-musica').onclick = fecharModais;
 
   document.getElementById('btn-mover-player').onclick = function () { abrirModalMover(musicaAtualId); };
-  document.getElementById('btn-confirmar-mover').onclick = function () { var m = db.musicas.find(function (x) { return x.id === musicaParaMoverId; }); if (!m) return; m.pastaId = document.getElementById('select-mover-pasta').value; salvarDados(); fecharModais(); abrirPlayer(m.id); };
+  document.getElementById('btn-confirmar-mover').onclick = function () {
+    var m = db.musicas.find(function (x) { return x.id === musicaParaMoverId; });
+    if (!m) return;
+    m.pastaId = document.getElementById('select-mover-pasta').value;
+    salvarDados(); fecharModais(); abrirPlayer(m.id);
+  };
   document.getElementById('btn-cancelar-mover').onclick = fecharModais;
 
   document.getElementById('btn-confirm-cancelar').onclick = fecharConfirmacao;
@@ -1407,7 +1291,6 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
     if (qtdSubpastas > 0) detalhes.push(qtdSubpastas + ' subpasta(s)');
     if (qtdCifras > 0) detalhes.push(qtdCifras + ' cifra(s)');
     var extra = detalhes.length ? ' Isso também apagará ' + detalhes.join(' e ') + '.' : '';
-
     abrirConfirmacao({
       titulo: 'Excluir pasta?',
       mensagem: 'Tem certeza que deseja excluir "' + (pasta ? pasta.nome : 'esta pasta') + '"?' + extra,
@@ -1419,22 +1302,24 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
         db.musicas = db.musicas.filter(function (m) { return !bloqueados[m.pastaId]; });
         db.recentes = (db.recentes || []).filter(function (r) { return musicasRemovidas.indexOf(r.musicaId) === -1; });
         salvarDados();
-        if (paiId) {
-          abrirPasta(paiId);
-        } else {
-          pastaAtualId = null;
-          trocarTela('view-library');
-          renderizarBiblioteca();
-        }
+        if (paiId) abrirPasta(paiId);
+        else { pastaAtualId = null; trocarTela('view-library'); renderizarBiblioteca(); }
       }
     });
   };
 
-  function navMusica(dir) { var lista = db.musicas.filter(function (m) { return m.pastaId === pastaAtualId; }); var i = lista.findIndex(function (m) { return m.id === musicaAtualId; }); if (lista[i + dir]) abrirPlayer(lista[i + dir].id); }
+  function navMusica(dir) {
+    var lista = db.musicas.filter(function (m) { return m.pastaId === pastaAtualId; });
+    var i = lista.findIndex(function (m) { return m.id === musicaAtualId; });
+    if (lista[i + dir]) abrirPlayer(lista[i + dir].id);
+  }
   document.getElementById('prevBtn').onclick = function () { navMusica(-1); };
   document.getElementById('nextBtn').onclick = function () { navMusica(1); };
 
-  document.getElementById('btn-exportar').onclick = function () { var u = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); var a = document.createElement('a'); a.href = u; a.download = 'tf-cifras-backup.json'; a.click(); URL.revokeObjectURL(u); };
+  document.getElementById('btn-exportar').onclick = function () {
+    var u = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+    var a = document.createElement('a'); a.href = u; a.download = 'tf-cifras-backup.json'; a.click(); URL.revokeObjectURL(u);
+  };
   document.getElementById('btn-importar').onclick = function () { document.getElementById('input-import-json').click(); };
   document.getElementById('input-import-json').onchange = function (e) {
     var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -1470,4 +1355,3 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
 </script>
 </body>
 </html>
-Exibindo index-v6.html.
