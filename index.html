@@ -1393,6 +1393,101 @@ Depois de publicar no GitHub Pages, se o navegador ou o PWA ainda mostrar a vers
 tf-cifras-atualizado-v8.zip
 + 1
 
+GERE O HTML DIREITO, AINDA TA COM O MESMO ERRO
+
+A falha anterior acontecia porque o Service Worker (sw.js) mantinha o cache antigo do index.html e o formatarCifra precisava de um CACHE_NAME novo para forçar a atualização no navegador e no PWA.   
+tf-cifras-atualizado-v8.zip
++ 2
+
+Arquivos gerados
+index.html — com o formatarCifra corrigido para reconhecer D7(9), B7(9-), D7(9)/F#, B7(9-)/F#, G7(b9,#13), Em7(5-), A7(5+) e D7M .   
+Captura de tela 2026-12-28 131527.jpg
++ 1
+
+Ícone do app HTML
+index
+ HTML 
+sw.js — com CACHE_NAME atualizado para tf-cifras-v9-2026-12-28 para invalidar o cache anterior .   
+tf-cifras-atualizado-v8.zip
+
+Ícone do app JS
+sw
+const CACHE_NAME = 'tf-cifras-v9-2026-12-28';
+const ASSETS = [
+  '/tf.cifras/',
+  '/tf.cifras/index.html',
+  '/tf.cifras/manifest.json',
+  '/tf.cifras/sw.js',
+  '/tf.cifras/logo_tf_cifras_192x192.png',
+  '/tf.cifras/Logo_TF_Cifras_512x512.png'
+];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.endsWith('/') || url.pathname.endsWith('.html') || url.pathname.endsWith('manifest.json')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+          return response;
+        })
+        .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/tf.cifras/')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((response) => {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        return response;
+      });
+    })
+  );
+});
+1
+Substituir arquivos no GitHub
+VS Code / GitHub
+Substitua o index.html e o sw.js na raiz do repositório tiagonferreira00-commits/tf.cifras pelos arquivos gerados acima e faça o commit/push.
+Verification: Os dois arquivos aparecem atualizados no último commit do repositório.
+
+2
+Atualizar o cache do navegador
+GitHub Pages
+Abra [https://tiagonferreira00-commits.github.io/tf.cifras/](https://tiagonferreira00-commits.github.io/tf.cifras/), faça um recarregamento forçado (Ctrl+F5 no desktop) ou, nas Ferramentas do Desenvolvedor > Application > Service Workers, clique em Update / Unregister e recarregue.
+Verification: A página carrega com o novo cache sem exibir a versão antiga.
+
+3
+Confirmar o destaque na cifra
+Verificação visual
+Abra uma cifra que contenha D7(9) e B7(9-) (ou abra Configurações > Cores e fontes para ver a prévia).
+Verification: D7(9) e B7(9-) ficam destacados com a cor configurada para cifras.
+
 
 Limite atingido. Redefinido às 13:37
 Limite atingido · Redefinido às 13:37
@@ -1405,6 +1500,7 @@ Fazer upgrade
 
 O Gemini é uma IA e pode cometer erros.
 
+Processado e analisado em código
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -2444,17 +2540,15 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
   }
 
   function formatarCifra(txt) {
-    // Suporta cifras simples (igreja), MPB (alterações, parênteses, baixos invertidos, poliacordes)
-    // e notações compostas como D7(9), B7(9-), B7(9-)/F#, G7(b9,#13), Em7(5-), A7(5+), D7M/A etc.
     var notaBase = '(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si|(?:b|#)?(?:VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)|(?:b|#)?[1-7])';
     var acidente = '(?:𝄪|𝄫|##|bb|♯|♭|#|b|x)?';
-    var qualidade = '(?:maj|M|min|m|dim|aug|sus|add|no|alt|º|°|o|ø|Ø|\+|Δ|7M|M7|m7b5|h7|h)?';
+    var qualidade = '(?:maj|M|min|m|dim|aug|sus|add|no|alt|º|°|o|ø|Ø|\\+|Δ|7M|M7|m7b5|h7|h)?';
     var extensao = '(?:13|11|9|7|6|5|4|2)?';
-    var itemParen = '(?:[b#♯♭𝄪𝄫+-]?\d{1,2}[+-]?|[b#♯♭𝄪𝄫]+|alt|sus[24]?|add\d+|maj\d*|dim|aug|ø|°|º)';
-    var sufixoParen = '(?:\(' + itemParen + '(?:\s*,\s*' + itemParen + ')*\)|\(' + itemParen + '(?:\s*,\s*' + itemParen + ')*$)?';
-    var alteracao = '(?:[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\/9|7\/9|7\/11)';
-    var baixo = '(?:\/' + notaBase + acidente + sufixoParen + '|\/\d{1,2})?';
-    var poliacorde = '(?:\|(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)' + acidente + '(?:' + qualidade + ')?' + '(?:' + sufixoParen + '|' + alteracao + ')*)?';
+    var itemParen = '(?:[b#♯♭𝄪𝄫+-]?\\d{1,2}[+-]?|[b#♯♭𝄪𝄫]+|alt|sus[24]?|add\\d+|maj\\d*|dim|aug|ø|°|º)';
+    var sufixoParen = '(?:\\(' + itemParen + '(?:\\s*,\\s*' + itemParen + ')*\\)|\\(' + itemParen + '(?:\\s*,\\s*' + itemParen + ')*$)?';
+    var alteracao = '(?:[b#♯♭+-]?(?:13|11|9|7|6|5|4|2)[+-]?|alt|6\\/9|7\\/9|7\\/11)';
+    var baixo = '(?:\\/' + notaBase + acidente + sufixoParen + '|\\/\\d{1,2})?';
+    var poliacorde = '(?:\\|(?:[A-G]|H|Dó|Ré|Mi|Fá|Lá|Do|Re|Fa|Sol|La|Si)' + acidente + '(?:' + qualidade + ')?' + '(?:' + sufixoParen + '|' + alteracao + ')*)?';
 
     var cifraTokenRe = new RegExp(
       '^(?:' +
@@ -2463,7 +2557,7 @@ Eis-me aqui, Senhor</div><span class="color-preview-arrow">›</span></div>
         baixo +
         poliacorde +
       '|' +
-        '(?:7M|M7|m7b5|ø7|Ø7|dim7|sus2|sus4|add9|add11|add13|6\/9|7\/9|7\/11|b5|#5|b9|#9|#11|b13|5-|5\+|9-|9\+|alt)' +
+        '(?:7M|M7|m7b5|ø7|Ø7|dim7|sus2|sus4|add9|add11|add13|6\\/9|7\\/9|7\\/11|b5|#5|b9|#9|#11|b13|5-|5\\+|9-|9\\+|alt)' +
       ')$',
       'i'
     );
